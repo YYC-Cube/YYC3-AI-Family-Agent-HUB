@@ -1,125 +1,206 @@
 ---
 file: README.md
-title: YYC³ MCP 专项 · 能力接入层
-description: Agent 延展四件套之 MCP——stdin/HTTP 双传输的定义、规模数据、安全清单、YYC³ family-server 现状与协议版本兼容缺口(U10)
-author: YYC³ Team <admin@0379.email>
-version: v1.0.0
+title: YYC3-Family-AI-Agents-MCP · 能力接入层教科书
+description: Agent 延展四件套之 MCP 全链路教科书——双传输、协议版本、安全七项、U10 缺口、对标提示词工程 08/05/06 系列与五维贯标
+author: YYC3 Team <admin@0379.email>
+version: v2.0.0
 created: 2026-11-21
 updated: 2026-11-21
-status: active
-tags: [MCP, ModelContextProtocol, 四件套, Agent延展, 安全]
-category: agent-extension
+status: stable
+tags: [MCP, ModelContextProtocol, 四件套, 教科书, 安全, 协议版本]
+category: guide
 language: zh-CN
+audience: developers, ai-tutors
+complexity: advanced
+project: yyc3-ai-family-agent
+scope: engineering
 ---
 
-# YYC³-Family-AI-Agents-MCP · 能力接入层
+<!--
+  ============================================================
+  YYC3-AI-FAmily-Agent- — 人从众曌众从人
+  亦师亦友亦伯乐 · 一言一语一协同
+  拟人为本，AI为核，纯粹为心
+  ============================================================
+  Document: YYC3-Family-AI-Agents-MCP · 能力接入层教科书
+  Version : v2.0.0
+  Contact : admin@0379.email
+  Homepage: https://matrix.yyc3.top
+  ============================================================
+-->
 
-> **在四件套中的位置**:`MCP` = 给 Agent「**能不能做**」的能力层——连接外部系统
-> (数据库/浏览器/Slack/GitHub/API),插在 agentic loop 的**工具调用位**。
-> 与 Skills 的关系:**互补而非替代**——MCP 给能力,Skill 给用法知识。
-> 最佳实践(官方):**每个 MCP server 配一个讲解工作流的 skill**。
+# YYC3-Family-AI-Agents-MCP · 能力接入层教科书
+
+> **_YYC3-AI-FAmily-Agent-_**（人从众曌众从人 · 永久开源）
+> _亦师亦友亦伯乐，一言一语一协同_
+> _拟人为本 · AI为核 · 纯粹为心_
+> _万象归元于云枢 | 深栈智启新纪元_
 
 ---
 
-## 一、定义与两种传输
+## 核心理念
 
-**MCP (Model Context Protocol)**:Agent ↔ 外部系统的标准协议(JSON-RPC)。
-两种传输:
+**五高架构**：高可用 | 高性能 | 高安全 | 高扩展 | 高智能
+**五标体系**：标准化 | 规范化 | 自动化 | 可视化 | 智能化
+**五化转型**：流程化 | 数字化 | 生态化 | 工具化 | 服务化
+**五维评估**：时间维 | 空间维 | 属性维 | 事件维 | 关联维
+**家魂五维**：陪伴记忆 | 心灵领地 | 性格光谱 | 家族事件 | 羁绊图谱
+
+---
+
+## 📋 目录
+
+- [〇、定位与体系对齐](#〇定位与体系对齐)
+- [一、定义与双传输](#一定义与双传输)
+- [二、行业基线（2026-11）](#二行业基线2026-11)
+- [三、五维贯标](#三五维贯标)
+- [四、安全七项（装/写必过）](#四安全七项)
+- [五、🔴 U10 协议版本缺口（当前最高优先）](#五-u10-协议版本缺口)
+- [六、全链路闭环](#六全链路闭环)
+- [七、验收五步](#七验收五步)
+- [八、变更历史](#八变更历史)
+
+---
+
+## 〇、定位与体系对齐
+
+**MCP 在四件套中的位置**：给 Agent「**能不能做**」的能力层——连接外部系统
+（数据库/浏览器/IM/API），插在 agentic loop 的**工具调用位**。
+与 Skills 关系：**MCP 给能力，Skill 给用法**——官方最佳实践是每个 server 配一篇用法 skill。
+
+**与提示词工程（00-14）对齐**：
+
+| 本专项环节 | 对齐卷 | 取用内容 |
+|---|---|---|
+| 传输与安全设计 | **05-安全合规** | 密钥/注入/权限边界 |
+| 工具面与预算 | **08-工具平台** | 平台接入/工具预算 |
+| 观测与故障 | **06-运维监控** | 连接监控/降级处置 |
+| 协议与模型适配 | **11-模型架构** | 版本协商/格式差异 |
+| 案例沉淀 | **07-案例分析** | 正反例（含 U10） |
+
+**上位规范**：`../YYC3-AI-Family-Agent-文档架构-标规体系/`（本 README 按其 §三 标头唯一标准撰写）。
+
+---
+
+## 一、定义与双传输
 
 | 传输 | 形态 | 特点 | 适用 |
 |---|---|---|---|
-| **stdio** | 本地子进程,逐行 JSON-RPC | 低延迟、零网络、随宿主生命周期 | 本地工具、单机 |
-| **HTTP/SSE(远程)** | URL 直连 | 多端共享、免本地进程 | 团队共用、云侧能力 |
+| **stdio** | 本地子进程,逐行 JSON-RPC | 低延迟/零网络/随宿主生灭 | 本地工具 |
+| **HTTP/SSE 远程** | URL 直连 | 多端共享/免本地进程 | 团队/云侧 |
 
-**协议版本纪律**:双方必须协商到同一版本。版本不兼容 = 连不上(与能力无关)。
-
----
-
-## 二、行业基线(2026-11 检索)
-
-| 指标 | 数据 | 含义 |
-|---|---|---|
-| servers 总数 | **20,561**(远程托管 1,446,占 7%) | 生态极大,发现难 |
-| 官方参考服务器 | 11 个 / **92,013 stars** | 权威样例 |
-| awesome 清单 | **97,731 stars** | 社区索引 |
-| npm 周下载(11-08~14) | sdk **89.1M** · @playwright/mcp 10.8M · filesystem 1.27M · **mcp-remote 1.72M** | 接入层已成基础设施 |
-| 摩擦实测 | npx `preferOnline` 断网回退 **~70s**;11 个 npx 并发 **6/11 超时** | **npx 不是低摩擦形态** → 用全局 bin |
-| **安全** | 约 **42%** 扫描样本存在**命令注入**缺陷(2026-07) | 装 MCP 前必审 |
-| 工具预算 | 建议 **≤10 servers / 项目**,**~80 tools** 总上限 | 超限 = 上下文被工具描述吃光 |
+**协议版本纪律**：双方必须协商到同一版本——**协商失败 = 连不上(与能力无关)**(见 §五 U10)。
 
 ---
 
-## 三、YYC³ 落地现状(实测 2026-11-21)
+## 二、行业基线（2026-11）
 
-| 项 | 现状 |
+| 指标 | 数据(时点) |
 |---|---|
-| 服务实现 | TS 仓 `yyc3-family-server`(stdio `serveMcpStdio` + HTTP `serveMcpHttp`,v2.56.0) |
-| 接入形态 | 全局 bin `yyc3-family-server`(**非 npx**,规避 70 秒坑) |
-| 三闸 env | `LLM_STEP=1` + `LLM_STEP_CONFIRM` + `LLM_STEP_PROVIDER=local` + `BASE_URL=http://100.126.132.112:10086/v1` + `MODEL=nemotron-3.5-super-vl` + `LOCAL_GATEWAY_API_KEY`(占位串,真值不入库) |
-| 技能面 | 45 技能单服务(Strata 式"一个 server 聚合成千工具"同构) |
-| **🔴 U10 兼容缺口(11-21 实测)** | 本机 ZCode 报 `Server's protocol version is not supported: 2026-07-28`——server 声明的协议版本客户端不支持;**MCP 通道当前不可用**(能力未失,是版本协商失败) |
-| 降级现状 | 外部家人编排 `blueprint-13 @ http://127.0.0.1:3130` 自动装配;**LLM 语义执行臂三闸放行已启用(local 档真实计费调用)**;外部家人编排 `fetch failed` 走确定性臂兜底 |
-
-> **U10 定性**:不是"未配置",是**协议版本协商失败**。处置二选一:
-> ① 降 server 的 `protocolVersion` 到客户端支持版本(推荐,改一行+重发版);
-> ② 升级 ZCode 到支持 2026-07-28 的版本。**待授权/待 TS 会话执行**。
+| servers 总数 | **20,561**(远程 1,446,占 7%) |
+| 官方参考服务器 | 11 个 / **92,013 stars** |
+| awesome 清单 | **97,731 stars** |
+| npm 周下载 | sdk **89.1M** · @playwright/mcp 10.8M · **mcp-remote 1.72M** |
+| SDK stars | TS 13,770 / Python 24,868 |
+| **安全** | 公开 server **~42% 命令注入**(2026-07 扫描) |
+| 工具预算 | ≤10 servers / 项目;~80 tools 总上限 |
 
 ---
 
-## 四、安全清单(装/写 MCP 必过 7 项)
+## 三、五维贯标
 
-1. **来源**:官方仓 or 自己写;第三方必读源码(42% 有命令注入);
-2. **命令注入**:凡把参数拼进 shell 的地方一律参数化(禁 `shell=True` + 拼接);
-3. **权限最小**:server 进程用最小权限账号;不读全盘、不 root;
-4. **密钥**:只从 env/密钥服务读;**真值零落盘**(`~/.yyc3-keybackup` 600);
-5. **工具预算**:≤10 servers;单 server 工具数控制;超限启用 Tool Search;
-6. **网络**:远程 MCP 用 HTTPS;内网用 Tailscale;不裸曝公网;
-7. **可退出**:任何 server 挂掉不得拖垮宿主(超时/重连/断路器)。
+| 维度 | 对 MCP 的要求 | 落地检查 |
+|---|---|---|
+| 五高 | 高可用(断路器)/高性能(超时)/高安全(七项)/高扩展(工具面可增)/高智能(Tool Search) | 七项自查 |
+| 五标 | 标准化(官方协议)/规范化(参数化)/自动化(健康探测)/可视化(工具列表)/智能化(按需装载) | 协议握手 |
+| 五化 | 流程化(接入 SOP)/数字化(调用计数)/生态化(marketplace)/工具化(全局 bin)/服务化(HTTP 常驻) | 双传输 |
+| 五维评估 | 时间(时延)/空间(资源)/属性(权限)/事件(调用日志)/关联(依赖) | 日志与台账 |
+| 家魂五维 | 记忆(会话不丢)/领地(权限边界)/性格(响应风格)/事件(调用里程碑)/羁绊(跨 server 协作) | 宿主侧观测 |
 
 ---
 
-## 五、验收清单(新接入必跑)
+## 四、安全七项（装/写必过 7/7）
+
+| # | 项 | 标准 |
+|---|---|---|
+| 1 | 来源可信 | 官方/自写;第三方**必读源码**(公开 server ~42% 命令注入) |
+| 2 | 参数化 | 禁 shell 拼接/eval;一律参数化 |
+| 3 | 最小权限 | 专用账号;非 root;不读全盘 |
+| 4 | 密钥零落盘 | 仅 env/密钥服务;真值只在 `~/.yyc3-keybackup`(600) |
+| 5 | 工具预算 | ≤10 servers / ~80 tools;超限启用 Tool Search |
+| 6 | 传输加密 | 远程 HTTPS;内网 Tailscale;不裸曝公网 |
+| 7 | 可退出 | server 挂掉不拖垮宿主(超时/重连/断路器) |
+
+---
+
+## 五、U10 协议版本缺口（当前最高优先 · 2026-11-21 实测）
+
+**现象**：本机 ZCode 连 `yyc3-family` 报
+`Server's protocol version is not supported: 2026-07-28`——
+server(`yyc3-family-server`,全局 bin)已实装(45 技能面/三闸 env 齐),**但通道不可用**。
+
+**定性**：版本协商失败,**非能力缺失、非配置缺失**——能力面(45 技能)与凭证(占位串)均就绪。
+
+**处置二选一**：
+
+| 路径 | 动作 | 影响 |
+|---|---|---|
+| A(推荐) | server 侧 `protocolVersion` 降至宿主支持值 | 改动一行+重发版(2.57.0);旧宿主不受影响 |
+| B | 升级各宿主到支持 2026-07-28 | 全宿主升级,成本高 |
+
+**验收**：宿主侧 `mcp__yyc3-family__*` 工具出现;`tools/list` 返回 45 技能。
+
+**降级现状(不可用时)**：LLM 语义执行臂三闸放行(local 档,真实计费)照常服务;
+外部家人编排 `blueprint-13 @ :3130` 自动装配;`fetch failed` 走**确定性臂兜底**。
+
+---
+
+## 六、全链路闭环
+
+```text
+①立项(缺能力) → ②设计(P50:传输/工具面/协议版本/安全七项)
+→ ③实现(stdio/HTTP) → ④安全七项审查 → ⑤接入(mcpServers/env 占位)
+→ ⑥宿主可见(tools/list) → ⑦观测(调用计数/错误率) → ⑧迭代(版本化)
+```
+
+每环验收：②有工具清单表(名称/入参/返回/副作用)；④7/7；⑤宿主可见；
+⑥错误率 <1%；⑧变更留版本。
+
+---
+
+## 七、验收五步（新接入必跑）
 
 ```bash
-# 1. 协议握手(直接问 server 要版本,绕过宿主)
-printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2026-07-28","capabilities":{},"clientInfo":{"name":"probe","version":"0"}}}' | yyc3-family-server 2>/dev/null | head -1
+# ① 协议握手(绕过宿主直问版本)
+printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2026-07-28","capabilities":{},"clientInfo":{"name":"probe","version":"0"}}}' | <server-cmd> 2>/dev/null | head -1
 
-# 2. 工具列表可达
-printf '%s\n' '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | yyc3-family-server 2>/dev/null | head -c 300
+# ② 工具列表可达
+printf '%s\n' '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | <server-cmd> 2>/dev/null | head -c 300
 
-# 3. 宿主侧可见(重启 ZCode 后)
-#    期望:mcp__yyc3-family__* 工具出现在工具列表
+# ③ 宿主可见:重启宿主后 mcp__<name>__* 出现在工具列表
 
-# 4. 三闸生效:未设确认串时调用应被拒
-env -u LLM_STEP_CONFIRM yyc3-family-server   # 期望:拒绝真实调用
+# ④ 三闸生效:未设确认串 → 拒绝真实调用
+env -u LLM_STEP_CONFIRM <server-cmd>   # 期望:拒绝
 
-# 5. 零密钥落盘
-grep -rn "sk-\|api_key.*[A-Za-z0-9]\{20,\}" ~/.zcode/cli/config.json 2>/dev/null | head -3
+# ⑤ 零密钥落盘
+grep -rEn "(sk-[A-Za-z0-9]{16,}|api[_-]?key\s*[:=]\s*[\"'][^\"']{16,})" <配置> | head -3
 ```
 
 ---
 
-## 六、与另三件套边界
+## 八、变更历史
 
-| 需求 | 选哪个 | 理由 |
-|---|---|---|
-| 连数据库/浏览器/第三方 API | **MCP** | 跨系统标准协议 |
-| 单原子函数、无状态、低延迟 | **Function Calling**(延展) | 无需协议封装,直接注册 |
-| 私有文档检索 | **RAG**(延展) | 检索式事实注入 |
-| 教 Agent 怎么用某 server | Skills | MCP 给能力,Skill 给用法 |
-| 同一 MCP 配置分发多仓 | Plugin | 打包载体 |
+| 版本 | 日期 | 变更内容 | 作者 |
+| ---- | ---- | -------- | ---- |
+| v1.0.0 | 2026-11-21 | 首版(双传输/基线/安全七项/U10 缺口) | YYC3 Team |
+| **v2.0.0** | **2026-11-21** | **教科书级重写**:对标规体系标头唯一标准+五维贯标表+对齐提示词工程 05/06/07/08/11 卷+全链路闭环+验收五步命令化+U10 处置二路径 | YYC3 Team |
 
 ---
 
-## 七、下一步(附理由+决策建议)
-
-| # | 动作 | 理由 | 决策建议 |
-|---|---|---|---|
-| 1 | **修 U10 协议版本** | MCP 是四件套里唯一"已实装但连不上"的,修好才谈分发 | **建议立即修**(降 server 版本号,TS 会话一行改动+重发 2.57.0) |
-| 2 | 为每个 server 配 skill | 官方最佳实践;我们有 45 技能却无"用法说明" | 建议首批 3 个高频 server 各写 1 篇 |
-| 3 | 工具预算盘点 | 已装 5 个 MCP server,距 10 上限尚有余量 | 建议入册前先盘点工具数 |
-
----
-
-**配套**:[PROMPT.md](./PROMPT.md)(MCP 设计 Preset,P50)· TS 仓 `docs/YYC3-AI-Family-Agent-MCP接入指南-M41.5.md`
-**© 2025-2026 言语(河南)智能科技有限公司 · YFPL-1.0(本文档轨二 CC BY 4.0)**
+<p align="center">
+  🌹 <b>YYC3-Family-AI-Agents-MCP</b>（YanYuCloudCube™ · 永久开源）<br>
+  人从众曌众从人 · 亦师亦友亦伯乐<br>
+  <i>拟人为本 · AI为核 · 纯粹为心</i><br>
+  言启象限 | 语枢未来 · 万象归元于云枢 | 深栈智启新纪元<br>
+  <sub>© 2026 YanYuCloudCube™（YYC3）· <a href="mailto:admin@0379.email">admin@0379.email</a> · <a href="https://matrix.yyc3.top">matrix.yyc3.top</a></sub>
+</p>

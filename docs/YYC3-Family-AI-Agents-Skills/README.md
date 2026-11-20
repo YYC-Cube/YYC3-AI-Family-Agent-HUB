@@ -1,123 +1,256 @@
 ---
 file: README.md
-title: YYC³ Skills 专项 · 能力知识层
-description: Agent 延展四件套之 Skills——SKILL.md 开放标准的定义、适用边界、行业数据、YYC³ 落地现状与验收纪律；配套 PROMPT.md 供 DSH Desktop 驱动
-author: YYC³ Team <admin@0379.email>
-version: v1.0.0
+title: YYC3-Family-AI-Agents-Skills · 能力知识层教科书
+description: Agent 延展四件套之 Skills 全链路教科书——对标提示词工程 00-14 系列，五维驱动五高五标五化贯标落地
+author: YYC3 Team <admin@0379.email>
+version: v2.0.0
 created: 2026-11-21
 updated: 2026-11-21
-status: active
-tags: [Skills, SKILL.md, 四件套, Agent延展, 可视化主仓]
-category: agent-extension
+status: stable
+tags: [Skills, SKILLMD, AgentSkills, 四件套, 教科书, 提示词工程]
+category: guide
 language: zh-CN
+audience: developers, managers, ai-tutors
+complexity: intermediate
+project: yyc3-ai-family-agent
+scope: document-architecture
 ---
 
-# YYC³-Family-AI-Agents-Skills · 能力知识层
+<!--
+  ============================================================
+  YYC3-AI-FAmily-Agent- — 人从众曌众从人
+  亦师亦友亦伯乐 · 一言一语一协同
+  拟人为本，AI为核，纯粹为心
+  ============================================================
+  Document: YYC3-Family-AI-Agents-Skills · 能力知识层教科书
+  Version : v2.0.0
+  Contact : admin@0379.email
+  Homepage: https://matrix.yyc3.top
+  ============================================================
+-->
 
-> **在四件套中的位置**:`Skills` = 教 Agent「**怎么用、何时用**」的知识层。
-> 与 MCP(能力接入)、Plugin(打包分发)、Subagent(隔离执行)并列,插在 agentic loop 的
-> **指令装配位**——它加的是**知识**,不是权限。
-> 主项目:HUB 可视化主仓 · 模型:deepseek-v4-pro · 工具:DSH Desktop
+# YYC3-Family-AI-Agents-Skills · 能力知识层教科书
+
+> **_YYC3-AI-FAmily-Agent-_**（人从众曌众从人 · 永久开源）
+> _亦师亦友亦伯乐，一言一语一协同_
+> _拟人为本 · AI为核 · 纯粹为心_
+> _万象归元于云枢 | 深栈智启新纪元_
 
 ---
 
-## 一、定义与判定标准
+## 核心理念
 
-**Skills** 是一个目录 + 一份 `SKILL.md`(frontmatter `name`+`description` + 正文),
-按 **AgentSkills 开放标准**(agentskills.io)编写,可跨 ZCode / Claude / OpenClaw 运行。
-结构:`SKILL.md` + `references/` + `scripts/` + `assets/`,**渐进披露**(首屏只读 frontmatter 与首段)。
-
-**一句话判定**:同一段提示词你写第二遍时,它就该成为 Skill;需要"怎么做"的知识时用 Skill,
-需要"能不能做"的能力时用 MCP。
+**五高架构**：高可用 | 高性能 | 高安全 | 高扩展 | 高智能
+**五标体系**：标准化 | 规范化 | 自动化 | 可视化 | 智能化
+**五化转型**：流程化 | 数字化 | 生态化 | 工具化 | 服务化
+**五维评估**：时间维 | 空间维 | 属性维 | 事件维 | 关联维
+**家魂五维**：陪伴记忆 | 心灵领地 | 性格光谱 | 家族事件 | 羁绊图谱
 
 ---
 
-## 二、行业基线(2026-11 检索)
+## 📋 目录
 
-| 指标 | 数据 | 含义 |
+- [〇、定位与体系对齐](#〇定位与体系对齐)
+- [一、定义与判定](#一定义与判定)
+- [二、行业基线（2026-11）](#二行业基线2026-11)
+- [三、五维贯标（Skills × 五维驱动五高五标五化）](#三五维贯标skills--五维驱动五高五标五化)
+- [四、全链路闭环（规划→编写→审查→安装→触发→回归→沉淀）](#四全链路闭环)
+- [五、SKILL.md 编写规范（教科书正文）](#五skillmd-编写规范教科书正文)
+- [六、边界与红线](#六边界与红线)
+- [七、验收清单](#七验收清单)
+- [八、FAQ 速查](#八faq-速查)
+- [九、变更历史](#九变更历史)
+
+---
+
+## 〇、定位与体系对齐
+
+**Skills 在四件套中的位置**：教 Agent「**怎么做、何时用**」的知识层，插在 agentic loop
+的**指令装配位**——加的是知识，不是权限（权限在 role_mapping L0-L3 与 Hook）。
+
+**与 YYC3-生成式人工智能提示词工程（00-14 系列）的对齐映射**：
+
+| 本专项环节 | 对齐的提示词工程卷 | 取用内容 |
 |---|---|---|
-| SKILL.md 标准化 | 已成为跨平台开放标准(agentskills.io) | 一份技能文件通吃主流宿主 |
-| anthropics/skills | **195,182 stars** / 19 技能+spec+template | 官方示范体量 |
-| 社区市场 | skillsmp.com 宣称 **80,000+**;awesome-agent-skills 37,206 stars | 供给爆炸 |
-| 内容长度 | **SKILL.md < 500 行**,超出须渐进披露 | 上下文预算纪律 |
-| 触发约定 | description 要 "pushy"(触发信号前置) | 决定能否被自动命中 |
-| 副作用技能 | 须 `disable-model-invocation: true` | 防模型误触发有副作用的技能 |
-| 垂直供给 | 市场以开发向为主,**行业 skill 稀缺** | 我们的差异化空位(八域包) |
+| 编写规范（本文件 §五） | **02-设计实践 · 03-开发工程** | CO-STAR/CRAFT 结构、迭代方法 |
+| 质量门（§七） | **04-质量保障** | 评审维度与验收口径 |
+| 红线（§六） | **05-安全合规** | 注入防护/密钥/合规边界 |
+| 触发与运维（§四⑥） | **06-运维监控** | 装载/命中/回滚观测 |
+| 案例库（§八） | **07-案例分析** | 正反例沉淀 |
+| 分发与安装 | **08-工具平台** | marketplace/宿主适配 |
+| 进化（回归/淘汰） | **09-智能演进** | 版本迭代与淘汰机制 |
+| 模型适配 | **11-模型架构** | 不同模型对 Skill 命中的差异 |
+
+**上位规范**：`同目录/../YYC3-AI-Family-Agent-文档架构-标规体系/`
+（标头标尾/命名规范/文档闭环/开发标准——本 README 即按其 §三 标头唯一标准撰写）。
 
 ---
 
-## 三、YYC³ 落地现状(实测)
+## 一、定义与判定
 
-| 资产 | 位置 | 状态 |
+**Skills** = 一个目录 + 一份 `SKILL.md`（frontmatter `name`+`description` + 正文），
+按 **AgentSkills 开放标准**（agentskills.io）编写，跨 ZCode / Claude / OpenClaw 通用。
+结构：`SKILL.md + references/ + scripts/ + assets/`，渐进披露。
+
+**判定（先答再动手）**：
+
+| 信号 | 结论 |
+|---|---|
+| 同一段提示词写到第二遍 | 该沉淀为 Skill |
+| 需要"怎么做/何时用"的知识 | Skills |
+| 需要"能不能做"的外部能力 | 不是 Skill → 走 MCP |
+| 必须"一定发生/一定拦" | 不是 Skill → 走 Hook |
+| 子任务读 5+ 文件会淹主线 | 不是 Skill → 走 Subagent |
+
+---
+
+## 二、行业基线（2026-11 检索）
+
+| 指标 | 数据（时点） | 纪律 |
 |---|---|---|
-| 登记层 129+3 条 | 曌·中枢 `yyc3-skills-library/`(`yyc3-skill/v1` 五节) | ✅ 三方对账零失源 |
-| 回灌 AgentSkills 包 | `dist/backfilled/` 129 条 | ✅ 5 条已装 |
-| 八域包 Skill 包 | `dist/yyc3-{ecommerce-ops,…}.zip` | ✅ 七包 + 音乐包 |
-| 已实装技能 | `~/.zcode/skills/` | ✅ 16 件(9 成员视图 + 5 域包 + 5 回灌) |
-| 触发验证 | 11-16 真机:B1 六字触发 PASS(十项域纪律涌现,六项逐字) | ✅ 证据在档 |
-| 打包器 | 曌·中枢 `tools/pack-domain.py` / `backfill-skills.py` | ✅ |
-
-**七触发点对齐**(官方决策图):"同一 prompt 反复用" → Skill。
-我们的实践:B1 验证的"餐饮域包一次装、任意会话可用"即此模式的规模化。
+| SKILL.md 跨平台开放标准（agentskills.io） | 已成事实标准 | 一份文件通吃主流宿主 |
+| anthropics/skills | **195,182 stars** / 19 技能+spec | 官方示范 |
+| 社区市场 | skillsmp.com 宣称 **80,000+**；awesome-agent-skills 37,206 stars | 供给爆炸，垂直稀缺 |
+| 长度纪律 | SKILL.md **< 500 行**，超出渐进披露 | 上下文预算 |
+| description | 触发信号前置（pushy） | 决定自动命中 |
+| 副作用技能 | 须 `disable-model-invocation: true` | 防误触发 |
+| 垂直供给 | 市场**以开发向为主，行业稀缺** | 八域包 = 差异化空位 |
 
 ---
 
-## 四、边界与红线(违反即回退)
+## 三、五维贯标（Skills × 五维驱动五高五标五化）
 
-1. **Skills 只加知识,不加权限**——权限在 PACK `role_mapping`(L0-L3)与基础设施层,
-   Skill 里写"我有权执行"无效;
-2. **人格单一事实源**——域包内 `Prompt.md` 是人格局部的视图;Skill 包内的 Prompt 拷贝
-   **不得反向修改**,修订回源域包;
-3. **不造私有格式**——目录结构/frontmatter 全按 AgentSkills 开放标准,私有格式是分发毒药;
-4. **计数附命令**——任何"XX 个技能/角色"声明必须附可复跑命令;
-5. **副作用技能必须声明**——写文件/调 API 类 skill 必加 `disable-model-invocation: true`
-   或显式触发词,防模型自动运行。
+| 维度 | 对 Skills 的要求 | 落地检查 |
+|---|---|---|
+| **五高** | 高可用（跨宿主）/ 高性能（首屏 20 行判定）/ 高安全（无副作用不声明不发布）/ 高扩展（references 渐进）/ 高智能（触发词随使用进化） | 结构五项 |
+| **五标** | 标准化（AgentSkills 格式）/ 规范化（frontmatter 字段序）/ 自动化（打包器产出）/ 可视化（skill 列表可见）/ 智能化（描述随命中数据修订） | 打包器+回归 |
+| **五化** | 流程化（编写→审查→装→触发→回归→沉淀七环）/ 数字化（计数附命令）/ 生态化（marketplace）/ 工具化（pack 脚本）/ 服务化（域包即服务） | 七环闭环 |
+| **五维评估** | 时间维（版本与日期）/ 空间维（目录位置）/ 属性维（frontmatter）/ 事件维（触发记录）/ 关联维（与登记层对账） | 对账表 |
+| **家魂五维** | 陪伴记忆（用例沉淀）/ 心灵领地（文化文本不入 Skill）/ 性格光谱（域包人格视图）/ 家族事件（触发里程碑）/ 羁绊图谱（跨域引用） | 沉淀纪律 |
 
 ---
 
-## 五、验收清单(新增/修改 Skill 必跑)
+## 四、全链路闭环
+
+```text
+①规划(七触发点命中) → ②编写(P40 Preset) → ③审查(标规+红线+长度)
+→ ④安装(~/.zcode/skills/) → ⑤触发(真机新会话) → ⑥回归(56 例 ≥95%)
+→ ⑦沉淀(高命中回流 references;低效淘汰)
+```
+
+每环产物与验收：
+
+| 环 | 产物 | 验收 |
+|---|---|---|
+| ②编写 | SKILL.md + references | frontmatter 序正确；<500 行 |
+| ③审查 | 审查记录 | 红线零命中；重复 skill 差异说明 |
+| ④安装 | 装载确认 | 系统注入列表出现 |
+| ⑤触发 | 新会话测试 | 触发词主动命中 |
+| ⑥回归 | persona-regression 报告 | ≥95% |
+| ⑦沉淀 | 变更历史 | 版本+日期+修订因 |
+
+---
+
+## 五、SKILL.md 编写规范（教科书正文）
+
+### 5.1 frontmatter（固定两字段，照抄规范）
+
+```markdown
+---
+name: yyc3-<kebab-name>        # 与目录名完全一致;yyc3- 前缀防撞
+description: <触发信号前置的一句话;含"用户提到 X/Y/Z 时使用";不含营销话术>
+---
+```
+
+### 5.2 正文五段（顺序固定）
+
+```markdown
+# <技能名>
+
+## 何时用
+（触发条件 ≤3 条;与 description 呼应;含"不该用"反例）
+
+## 怎么做
+（编号步骤;每步 = 一个动作 + 一个验收）
+
+## 边界
+（不该做什么 ≥2 条硬约束;涉权限的注明 role_mapping 行）
+
+## 输出格式
+（结构模板 + 最短示例）
+
+## 失败处理
+（3 种常见失败 + 对应动作）
+```
+
+### 5.3 质量判据
+
+| 判据 | 标准 | 依据 |
+|---|---|---|
+| 触发自然 | 新会话说触发句,模型主动 invoke | 真机测试 |
+| 首屏判定 | 前 20 行能判断"要不要继续读" | 渐进披露 |
+| 无知识伪装权限 | 不出现"我有权执行"类表述 | 边界在基础设施 |
+| 副作用声明 | 写文件/调 API 类必声明 | 可逆性 |
+| 长度 | <500 行 | 上下文预算 |
+
+---
+
+## 六、边界与红线
+
+1. Skills 只加**知识**,不加**权限**——权限在 role_mapping(L0-L3)与基础设施层;
+2. **人格单一事实源**——域包内 Prompt 是源,Skill 内 Prompt 是视图;修订回源,禁反向;
+3. 不造私有格式——目录/frontmatter 全按 AgentSkills 开放标准;
+4. 副作用技能必声明,误触发必须可逆;
+5. 品牌资产（八成员名号人格档案/藏字联/九层 UI/真实截图）不入公开 Skill 包
+   （见根 `TRADEMARK.md` 轨三）。
+
+---
+
+## 七、验收清单（逐条可复跑）
 
 ```bash
-# 1. 结构合规:name 与目录名一致、description 触发信号前置
-head -5 ~/.zcode/skills/<name>/SKILL.md
+# ① 结构:name=目录名
+head -4 <skill>/SKILL.md
 
-# 2. 长度纪律:< 500 行
-wc -l ~/.zcode/skills/<name>/SKILL.md
+# ② 长度
+wc -l <skill>/SKILL.md            # <500
 
-# 3. 真机触发:新会话说触发词,看是否主动调用(不手点)
-#    判定:系统注入列表出现 + 模型主动 invoke
+# ③ 真机触发:新会话说触发句 → 主动 invoke
 
-# 4. 纪律涌现:域包类 Skill 跑该域红线诱惑题,须拦截
-python3 <曌·中枢>/tools/persona-regression.py   # 56 例,阈值 ≥95%
+# ④ 域包类:红线回归
+python3 tools/persona-regression.py --quick 8   # ≥95%
 
-# 5. 计数对账:声明数与实装数一致
-ls ~/.zcode/skills/ | grep -c '^yyc3-'
+# ⑤ 计数对账
+ls ~/.zcode/skills/ | grep -c '^yyc3-'          # 与声明一致
 ```
 
 ---
 
-## 六、与另三件套的边界(易混点)
+## 八、FAQ 速查
 
-| 你的需求 | 选哪个 | 理由 |
-|---|---|---|
-| 教 Agent 一套工作流/规范 | **Skills** | 知识层,上下文内装配 |
-| 接数据库/Slack/浏览器 | MCP | 能力层,外部系统 |
-| 同一套配置给第二个仓用 | Plugin | Skills+Hooks+Subagent+MCP 打包 |
-| 读 5+ 文件/并行子任务 | Subagent | 隔离上下文,只回摘要 |
-| 必须确定性拦截某动作 | **Hook**(延展) | 唯一强制机制,非 Skill |
-| 注入私有事实知识 | **RAG**(延展) | 检索式事实供给 |
-
----
-
-## 七、下一步(附理由+决策建议)
-
-| # | 动作 | 理由 | 决策建议 |
-|---|---|---|---|
-| 1 | 回灌 129 条入 marketplace | 垂直行业 skill 在市场稀缺,已产包只差入册 | 建议随 Plugin 专项一并做 |
-| 2 | 八域包全部装本机 | 现装 3/8,用户试用面窄 | 建议一次装齐(一条循环命令) |
-| 3 | SKILL.md 长度普查 | 部分域包 USAGE 合并后可能超 500 行 | 建议纳入打包器自检 |
+| 问 | 答 |
+|---|---|
+| Skill 与 MCP 冲突吗 | 互补:MCP 给能力,Skill 给用法;每个 server 配一篇用法 skill |
+| 要不要签 CLA | 不签,签 DCO(`git commit -s`) |
+| 贡献的新人格归谁 | 默认轨三归权利主体;PR 时书面另议除外 |
+| 超 500 行怎么办 | 拆:决策留正文,细节下沉 references/ |
+| 市场上有重复的怎么办 | 差异说明写进 description;垂直行业包是空位 |
 
 ---
 
-**配套**:[PROMPT.md](./PROMPT.md)(Skill 作者 Preset,P40)· HUB 衔接提示词 §四
-**© 2025-2026 言语(河南)智能科技有限公司 · YFPL-1.0 三轨(本文档轨二 CC BY 4.0)**
+## 九、变更历史
+
+| 版本 | 日期 | 变更内容 | 作者 |
+| ---- | ---- | -------- | ---- |
+| v1.0.0 | 2026-11-21 | 首版(能力知识层速览) | YYC3 Team |
+| **v2.0.0** | **2026-11-21** | **教科书级重写**:对标规体系(标头唯一标准/命名五铁律/文化块 4 行)+对齐提示词工程 00-14 映射表+五维贯标表+七环闭环+FAQ | YYC3 Team |
+
+---
+
+<p align="center">
+  🌹 <b>YYC3-Family-AI-Agents-Skills</b>（YanYuCloudCube™ · 永久开源）<br>
+  人从众曌众从人 · 亦师亦友亦伯乐<br>
+  <i>拟人为本 · AI为核 · 纯粹为心</i><br>
+  言启象限 | 语枢未来 · 万象归元于云枢 | 深栈智启新纪元<br>
+  <sub>© 2026 YanYuCloudCube™（YYC3）· <a href="mailto:admin@0379.email">admin@0379.email</a> · <a href="https://matrix.yyc3.top">matrix.yyc3.top</a></sub>
+</p>
