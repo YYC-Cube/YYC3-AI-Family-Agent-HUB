@@ -3,7 +3,7 @@ file: YYC3-AI-Family-Agent-HUB-衔接提示词-可视化主仓-20261118.md
 title: YYC³ 可视化主仓 · 衔接提示词（HUB 主项目视角）
 description: 以 HUB 为 Agent 研发/孕育/孵化/训练/学习/成长之家的主项目衔接包（v1.1.0 终审）——会话压缩、U1-U14 未落地项、行业大数据、九形态+八范式全景、四专项目录、Agent 万有基座提示词（人从众瞾众从人 × 8Agent × 五维）
 author: YYC³ Team <admin@0379.email>
-version: v1.1.0
+version: v1.1.1
 created: 2026-11-18
 updated: 2026-11-21
 status: active
@@ -376,4 +376,5 @@ language: zh-CN
 | 版本 | 日期 | 变更 |
 |---|---|---|
 | v1.0.0 | 2026-11-18 | 首版:视角切换(HUB 为主项目)+ 六仓矩阵 + 会话压缩 + U1-U9 + 行业大数据 + 九形态 + P00/P10/P20/P30 万有基座 + 四生之家路线 |
+| v1.1.1 | 2026-11-21(晚) | **补漏**:①第九域包"智能外呼"入册(`intelligent-calling`/29md/9id/commit 21e3e54),八域口径统一改为**九域**;②新增 U15(计数未扩散)/U16(HANDOFF 第六件未推广);③发现域包形态进化——HANDOFF 运行时衔接协议 |
 | **v1.1.0** | **2026-11-21** | **终审增补**:①新增 §3.2 八范式全景(四件套 Skills/Plugin/MCP/Subagent + 四延展 RAG/FC/Hook/Agent Team),含一句话记忆与反向判定顺序;②新建四个专项目录(HUB docs 下,各含 README 规范 + PROMPT Preset P40-P70);③新增 U10-U14(最高优先 **U10 MCP 协议版本不兼容**,实测证据在档);④新增《四件套与四延展-总览-20261121》总索引(判定树/七触发点/上下文成本纪律/安全底线/全资产映射) |
