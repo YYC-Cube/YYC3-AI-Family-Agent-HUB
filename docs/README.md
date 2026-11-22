@@ -58,7 +58,7 @@ scope: document-architecture
 | YYC3-AI-Family-Agent/00-标规中心/README.md | 标规中心总索引(六区职责与阶段状态) |
 | YYC3-AI-Family-Agent/00-标规中心/01-总纲/IDX-000-总标规仓宪章-v2.0.0.md | 最高治理条文：SSOT、权威层级、不删除归档原则、P0-P4 阶段门 |
 | YYC3-AI-Family-Agent/00-标规中心/01-总纲/IDX-001-文档规范与命名红线-v1.0.0.md | 文档体例与命名硬性规范 |
-| YYC3-AI-Family-Agent/00-标规中心/01-总纲/IDX-002-门禁与体检规范-v1.0.0.md | 门禁 S1-S7 判据、豁免流程、CI 接入 |
+| YYC3-AI-Family-Agent/00-标规中心/01-总纲/IDX-002-门禁与体检规范-v1.1.0.md | 门禁 S1-S7 判据、豁免流程、CI 接入 |
 | YYC3-AI-Family-Agent/00-标规中心/06-资产台账与治理/ | 资产台账、门禁体检报告、一致性差异清单 |
 
 **门禁现状(2026-11-23 实测)**：总标规仓 1728 份 md / BLOCKER 2083；父 docs(排除本仓)1244 份 md / BLOCKER 1249。差距明细与处置顺序见「一致性差异清单-20261123.md」。
