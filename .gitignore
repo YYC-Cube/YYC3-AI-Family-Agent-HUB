@@ -34,6 +34,7 @@ public/项目导航-对齐截图/
 
 # 本地嵌入仓库（用户自建/clone，不入索引；物理目录保留）
 docs/YYC3-AI-Family-Agent/
+docs/Skills/
 
 # 2026-11-23 标规仓 v2 冷备(不入库)
 .backups/
