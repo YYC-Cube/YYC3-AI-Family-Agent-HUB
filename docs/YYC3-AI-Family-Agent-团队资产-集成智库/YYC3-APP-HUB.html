@@ -870,6 +870,9 @@
         color: var(--text);
         cursor: pointer;
       }
+      .rank-name .tier-badge {
+        margin-left: 6px;
+      }
       .rank-name:hover {
         color: #a78bfa;
       }
@@ -924,6 +927,11 @@
       .tier-B {
         background: rgba(56, 189, 248, 0.15);
         color: #38bdf8;
+      }
+      .tier-ops {
+        background: var(--surface);
+        color: var(--text2);
+        border: 1px solid var(--border);
       }
       .gc-check {
         position: absolute;
@@ -2716,6 +2724,9 @@
           <div class="topbar-actions">
             <button class="btn-rank" onclick="openRanking()" title="价值评分 TOP 20 项目排行（五维加权 · 2026-11-05 复审）">
               🏆 项目排行
+            </button>
+            <button class="btn-rank" onclick="location.href='../PROJECT-AUDIT-20261126/YYC3-%E5%85%AD%E5%9F%9F%E8%B5%84%E4%BA%A7%E5%AE%9E%E5%86%B5%E6%98%8E%E7%BB%86-20261126.html'" title="六域资产实况台账（PKG/APP/SKL/HUB/MCP/PLG · 完整文件树）">
+              📦 资产盘点
             </button>
             <button class="btn-share" onclick="sharePage()" data-i18n-title="share" title="分享当前页面">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -7556,10 +7567,21 @@
     <div class="modal-overlay" id="rankModal" onclick="if (event.target === this) closeRanking();">
       <div class="modal-box">
         <div class="modal-header">
-          <div class="modal-title" id="rankTitle">🏆 项目排行 · TOP 20</div>
+          <div class="modal-title" id="rankTitle">🏆 项目排行 · TOP 20（2026-11-26 深度审计）</div>
           <button class="modal-close" onclick="closeRanking()">✕</button>
         </div>
         <div class="modal-body" id="rankBody"></div>
+      </div>
+    </div>
+
+    <!-- ═══ 资产盘点 17 类双源 Modal ═══ -->
+    <div class="modal-overlay" id="invModal" onclick="if (event.target === this) closeInventory();">
+      <div class="modal-box">
+        <div class="modal-header">
+          <div class="modal-title" id="invTitle">📦 资产盘点 · 17 类双源（2026-11-26）</div>
+          <button class="modal-close" onclick="closeInventory()">✕</button>
+        </div>
+        <div class="modal-body" id="invBody"></div>
       </div>
     </div>
     <script>
@@ -8583,25 +8605,47 @@
         'YYC3-Enterprise-Management-System': { c: 9, d: '2026-10-05', f: 1125 },
         'YYC3-AI-Family': { c: 73, d: '2026-09-26', f: 740 },
       };
+      /* ═══ 2026-11-26 深度审计重排名（122 项目代码级审核，详见 PROJECT-AUDIT-20261126） ═══
+         AUDIT_RANK_20261126: titleEn → [新排名, 新评分, 判定, 运维层, 旧排名|null] */
+      const AUDIT_RANK_20261126 = {
+        'YYC3-i18n-Core': [1, 83, "core", "T2", 50],
+        'YYC3-0379-World': [2, 81, "core", "T1", 52],
+        'YYC3-Infinite-Gallery': [4, 77, "active", "T2", 44],
+        'YYC3-Administration': [5, 76, "flagship", "T1", 7],
+        'YYC3-Agent-Builder': [6, 74, "core", "T2", 28],
+        'YYC3-AI-Family-API-Console': [8, 71, "active", "T3", null],
+        'YYC3-Family-AI-Agents': [9, 71, "core", "T2", 84],
+        'YYC3-MiniMax-H3': [10, 71, "core", "T2", null],
+        'YYC3-DeepStack-Matrix': [12, 69, "core", "T1", null],
+        'YYC3-NAS-ECS': [14, 69, "maintain", "T3", 19],
+        'YYC3-AI-Family-Agents': [15, 68, "core", "T2", null],
+        'YYC3-AI-System': [16, 68, "core", "T2", 41],
+        'YYC3-Club-Ops': [17, 68, "active", "T2", 72],
+        'YYC3-Financial-Quantitative-Trading-System': [18, 68, "core", "T2", 11],
+        'YYC3-Family-PAI-Cube': [19, 67, "core", "T1", 15],
+        'YYC3-PAI-AI': [20, 67, "active", "T2", null],
+        'YYC3-AI-Agent-Archive': [21, 66, "core", "T2", 56],
+        'YYC3-AI-API-Token-Console': [22, 64, "maintain", "T3", null],
+        'YYC3-Mobile-Intelligent-AI-System': [23, 64, "active", "T2", 59],
+        'YYC3-AI-Growth-Companion': [24, 63, "active", "T2", 10],
+      };
       function rankScoreOf(g) {
         const m = ((g.steps && g.steps[4] && g.steps[4].content) || '').match(/(\d+)\/100/);
         return m ? parseInt(m[1], 10) : 0;
       }
       function rankList() {
-        return GUIDES.map((g) => {
-          const ov = (g.overview || []).find((o) => o[0] === '排名');
-          const rankStr = ov ? ov[1] : '';
-          const m = rankStr.match(/#(\d+)/);
-          return {
-            g,
-            score: rankScoreOf(g),
-            rankNum: m ? parseInt(m[1], 10) : 999,
-            tier: rankStr.split(' ')[1] || '',
-          };
-        })
-          .filter((x) => x.score > 0)
-          .sort((a, b) => b.score - a.score || a.rankNum - b.rankNum)
-          .slice(0, 20);
+        /* 2026-11-26 深度审计版：以代码级审核结果为准（覆盖旧自动扫描评分） */
+        return Object.entries(AUDIT_RANK_20261126)
+          .map(([te, v]) => ({
+            te,
+            rankNum: v[0],
+            score: v[1],
+            verdict: v[2],
+            tier: v[3],
+            oldRank: v[4],
+            g: GUIDES.find((g) => g.titleEn === te),
+          }))
+          .filter((x) => x.g);
       }
       function openRanking() {
         const list = rankList();
@@ -8610,13 +8654,15 @@
           .map((x, i) => {
             const scan = RESCAN_20261105[x.g.titleEn];
             const scanMeta = scan ? ` · ${scan.f} 文件 · ${scan.c} 提交 · 最近推送 ${scan.d}` : '';
-            const tier = x.tier ? `<span class="tier-badge tier-${escHtml(x.tier)}">${escHtml(x.tier)}</span>` : '';
+            const oldMeta = x.oldRank ? ` · 旧榜 #${x.oldRank}` : '';
+            const tier = x.verdict ? `<span class="tier-badge tier-ops">${escHtml(x.verdict)}</span>` : '';
+            const opsTier = x.tier ? `<span class="tier-badge tier-ops">${escHtml(x.tier)}</span>` : '';
             const medal = medals[i] || `<span style="font-size:12px;color:var(--text3);font-weight:700">${i + 1}</span>`;
             return `<div class="rank-row">
           <div class="rank-medal">${medal}</div>
           <div class="rank-main">
-            <div class="rank-name" onclick="closeRanking();showGuide('${x.g.id}')">${escHtml(guideTitle(x.g))} ${tier}</div>
-            <div class="rank-meta">#${x.rankNum} · 五维加权 ${x.score}/100${scanMeta}</div>
+            <div class="rank-name" onclick="closeRanking();showGuide('${x.g.id}')">${escHtml(guideTitle(x.g))} ${tier}${opsTier}</div>
+            <div class="rank-meta">新 #${x.rankNum} · 深度审计 ${x.score}/100${oldMeta}${scanMeta}</div>
             <div class="gc-channels rank-channels">${channelLinksHtml(x.g, true)}</div>
           </div>
           <div class="rank-score-wrap">
@@ -8630,6 +8676,75 @@
       }
       function closeRanking() {
         document.getElementById('rankModal').classList.remove('show');
+      }
+
+      /* ═══ 资产盘点 · 17 类双源（2026-11-26 实测，台账 ledger/inventory-17cat-20261126.md） ═══ */
+      const INVENTORY_20261126 = [
+        { cat: 'packages', cn: '包', src: 'gitbucket', status: 'missing' },
+        { cat: 'packages', cn: '包', src: 'github', status: 'missing' },
+        { cat: 'hub', cn: '枢纽集市', src: 'gitbucket', status: 'missing' },
+        { cat: 'hub', cn: '枢纽集市', src: 'github', status: 'missing' },
+        { cat: 'skills', cn: '技能', src: 'gitbucket', status: 'missing' },
+        { cat: 'skills', cn: '技能', src: 'github', status: 'missing' },
+        { cat: 'mcp', cn: 'MCP 服务', src: 'gitbucket', status: 'missing' },
+        { cat: 'mcp', cn: 'MCP 服务', src: 'github', status: 'missing' },
+        { cat: 'plugin', cn: '插件', src: 'gitbucket', status: 'missing' },
+        { cat: 'plugin', cn: '插件', src: 'github', status: 'missing' },
+        { cat: 'apps', cn: '应用', src: 'gitbucket', status: 'missing' },
+        { cat: 'apps', cn: '应用', src: 'github', status: 'missing' },
+        { cat: 'docs', cn: '文档', src: 'gitbucket', status: 'missing' },
+        { cat: 'docs', cn: '文档', src: 'github', status: 'missing' },
+        { cat: 'examples', cn: '示例', src: 'gitbucket', status: 'missing' },
+        { cat: 'examples', cn: '示例', src: 'github', status: 'missing' },
+        { cat: 'templates', cn: '模板', src: 'gitbucket', status: 'missing' },
+        { cat: 'templates', cn: '模板', src: 'github', status: 'missing' },
+        { cat: 'scripts', cn: '脚本', src: 'gitbucket', status: 'missing' },
+        { cat: 'scripts', cn: '脚本', src: 'github', status: 'missing' },
+        { cat: 'benchmarks', cn: '基准测试', src: 'gitbucket', status: 'missing' },
+        { cat: 'benchmarks', cn: '基准测试', src: 'github', status: 'missing' },
+        { cat: 'configs', cn: '配置', src: 'gitbucket', status: 'missing' },
+        { cat: 'configs', cn: '配置', src: 'github', status: 'missing' },
+        { cat: 'prompts', cn: '提示词', src: 'gitbucket', status: 'missing' },
+        { cat: 'prompts', cn: '提示词', src: 'github', status: 'missing' },
+        { cat: 'tasks', cn: '任务', src: 'gitbucket', status: 'missing' },
+        { cat: 'tasks', cn: '任务', src: 'github', status: 'missing' },
+        { cat: 'models', cn: '模型', src: 'gitbucket', status: 'missing' },
+        { cat: 'models', cn: '模型', src: 'github', status: 'missing' },
+        { cat: 'evals', cn: '评测', src: 'gitbucket', status: 'missing' },
+        { cat: 'evals', cn: '评测', src: 'github', status: 'missing' },
+        { cat: 'workflows', cn: '工作流', src: 'gitbucket', status: 'missing' },
+        { cat: 'workflows', cn: '工作流', src: 'github', status: 'missing' },
+      ];
+      function openInventory() {
+        const body = document.getElementById('invBody');
+        const total = INVENTORY_20261126.length;
+        const miss = INVENTORY_20261126.filter((x) => x.status === 'missing').length;
+        const srcName = { gitbucket: 'GitBucket（本地 root）', github: 'GitHub（YYC-Cube）' };
+        const groups = { gitbucket: [], github: [] };
+        INVENTORY_20261126.forEach((x) => groups[x.src].push(x));
+        let html = `<div class="gc-meta" style="margin-bottom:10px">
+          共扫描 <b>${total}</b> 条（17 类 × 2 源）｜ 存在 <b>0</b> ｜ 缺失 <b>${miss}</b> ｜
+          packages 已发布 0 / 未发布 0 ｜ 同步比对：无实体仓，不构成同步关系
+        </div>`;
+        for (const src of ['gitbucket', 'github']) {
+          html += `<div class="gc-steps-label" style="margin:12px 0 6px">来源：${srcName[src]}（${groups[src].length} 类全部缺失）</div>`;
+          html += `<div class="gc-channels">`;
+          html += groups[src]
+            .map((x) => `<span class="gc-ch none" title="${escHtml(x.cn)}（${x.cat}）— 双源均无同名仓">缺失 · ${escHtml(x.cat)}</span>`)
+            .join('');
+          html += `</div>`;
+        }
+        html += `<div class="gc-meta" style="margin-top:12px">
+          ⚠️ 异常结论：17 类别名在双源均无同名仓——「多仓资产一致性」前提不成立。这些是
+          <b>仓内目录分类</b>而非独立仓名（包=各仓 packages/、技能=Skills-standard、MCP=Family-PAI-Cube/packages/mcp-servers 等，
+          40 个 @yyc3/* 包已发 npm）。建议任务改写为「17 类 × 家族实体仓」目录级盘点，或出建仓计划。
+          台账：Package-Ops/ledger/inventory-17cat-20261126.md
+        </div>`;
+        body.innerHTML = html;
+        document.getElementById('invModal').classList.add('show');
+      }
+      function closeInventory() {
+        document.getElementById('invModal').classList.remove('show');
       }
 
       /* ═══ Progress Export/Reset ═══ */
