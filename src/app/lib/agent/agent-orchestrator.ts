@@ -13,6 +13,8 @@
 
 import { AIAgent } from "./agent-base";
 import { getMCPContextManager } from "../mcp/mcp-context";
+import { InMemoryContentStateStore } from "./content-state/store";
+import type { ContentEvent, ContentState, ContentStateStore } from "./content-state";
 import type {
   AgentTask,
   AgentStatus,
@@ -33,6 +35,7 @@ export class AgentOrchestrator {
   private collaborations = new Map<string, AgentCollaboration>();
   private messageQueue: AgentMessage[] = [];
   private taskCounter = 0;
+  private contentStateStore: ContentStateStore = new InMemoryContentStateStore();
 
   // ========== Agent 管理 ==========
 
@@ -295,6 +298,38 @@ export class AgentOrchestrator {
   /** 获取消息队列 */
   getMessages(): AgentMessage[] {
     return [...this.messageQueue];
+  }
+
+  // ========== 内容状态承重 ==========
+
+  /** 注入状态存储（默认内存实现；生产可注入 PostgresContentStateStore 适配层） */
+  setContentStateStore(store: ContentStateStore): void {
+    this.contentStateStore = store;
+  }
+
+  /** 获取当前状态存储 */
+  getContentStateStore(): ContentStateStore {
+    return this.contentStateStore;
+  }
+
+  /** 状态跃迁唯一入口：先校验后追加，非法跃迁抛 IllegalTransitionError */
+  transitionContent(event: ContentEvent): ContentState {
+    return this.contentStateStore.append(event);
+  }
+
+  /** 读取内容快照 */
+  getContentState(contentId: string): ContentState | undefined {
+    return this.contentStateStore.get(contentId);
+  }
+
+  /** 读取内容事件时间线 */
+  getContentHistory(contentId: string): ContentEvent[] {
+    return this.contentStateStore.history(contentId);
+  }
+
+  /** 按事件重建快照 */
+  rebuildContentState(contentId: string): ContentState | undefined {
+    return this.contentStateStore.rebuild(contentId);
   }
 }
 

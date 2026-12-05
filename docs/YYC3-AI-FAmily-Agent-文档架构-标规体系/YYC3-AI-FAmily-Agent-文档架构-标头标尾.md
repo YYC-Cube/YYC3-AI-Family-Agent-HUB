@@ -562,7 +562,7 @@ jobs:
 - [YYC3-AI-FAmily-Agent-文档架构-命名规范](./YYC3-AI-FAmily-Agent-文档架构-命名规范.md)
 - [YYC3-AI-FAmily-Agent-文档架构-文档闭环](./YYC3-AI-FAmily-Agent-文档架构-文档闭环.md)
 - [YYC3-AI-FAmily-Agent-文档架构-开发标准](./YYC3-AI-FAmily-Agent-文档架构-开发标准.md)
-- [YYC3 团队通用-标头标尾](../YYC3-团队通用-标规文档/YYC3-团队通用-标头标尾.md)
+- `YYC3 团队通用-标头标尾`（⚠ 未完成：目标 `../YYC3-团队通用-标规文档/YYC3-团队通用-标头标尾.md` 尚未编写）
 
 ---
 

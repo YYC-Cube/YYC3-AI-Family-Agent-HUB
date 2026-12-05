@@ -6,7 +6,7 @@ version: v1.0.0
 created: 2026-11-16
 updated: 2026-11-16
 status: active
-tags: [数据基线],[建议项],[决策档案],[状态跟踪],[会话继承]
+tags: [数据基线, 建议项, 决策档案, 状态跟踪, 会话继承]
 category: decision-registry
 language: zh-CN
 ---

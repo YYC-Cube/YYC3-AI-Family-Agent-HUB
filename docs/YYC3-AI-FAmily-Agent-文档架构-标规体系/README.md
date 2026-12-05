@@ -86,10 +86,10 @@ scope: document-architecture
 
 ## 五、配套目录
 
-- [YYC3 团队通用-标规文档](../YYC3-团队通用-标规文档/README.md) — 团队通用底线规范
+- `YYC3 团队通用-标规文档`（⚠ 未完成：目标 `../YYC3-团队通用-标规文档/README.md` 尚未编写） — 团队通用底线规范
 - [YYC3-AI-FAmily-Agent-原创设计-核心规划](../YYC3-AI-FAmily-Agent-原创设计-核心规划/README.md) — 家族原创设计蓝图
 - [YYC3-AI-FAmily-Agent-项目核心-规划设计](../YYC3-AI-FAmily-Agent-项目核心-规划设计/README.md) — 项目核心规划
-- [YYC3-AI-FAmily-Agent-设计规划-部署指导](../YYC3-AI-FAmily-Agent-设计规划-部署指导/README.md) — 部署指导
+- `YYC3-AI-FAmily-Agent-设计规划-部署指导`（⚠ 未完成：目标 `../YYC3-AI-FAmily-Agent-设计规划-部署指导/README.md` 尚未编写） — 部署指导
 - [YYC3-AI-Family-DveOps](../YYC3-AI-Family-DveOps/README.md) — DevOps 与知识库
 
 ---

@@ -6,7 +6,7 @@ version: v1.0.0
 created: 2026-11-16
 updated: 2026-11-16
 status: stable
-tags: [触发测试],[真机评估],[即插即用],[证据链],[B1]
+tags: [触发测试, 真机评估, 即插即用, 证据链, B1]
 category: acceptance-report
 language: zh-CN
 ---
