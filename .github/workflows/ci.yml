@@ -58,6 +58,12 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # 供应链守卫（2026-12-05）：pnpm 12 的 blockExoticSubdeps 拒绝 git/codeload tarball 子依赖
+      # 历史事故：@electron/node-gyp 被 override 成 codeload tarball → CI 全红。
+      # 该步骤在安装前快速失败并点名违规行，避免把「策略 vs lock」冲突拖到 install 阶段。
+      - name: Supply-chain guard (no exotic deps)
+        run: node scripts/check-exotic-deps.mjs
+
       - name: Lint
         run: pnpm lint
 
