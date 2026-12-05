@@ -6,7 +6,7 @@ version: v1.0.0
 created: 2026-11-16
 updated: 2026-11-16
 status: stable
-tags: [三仓统一],[域包管理],[ProfileRegistry],[家臣运行时],["对比分析"]
+tags: [三仓统一, 域包管理, ProfileRegistry, 家臣运行时, 对比分析]
 category: analysis-report
 language: zh-CN
 ---

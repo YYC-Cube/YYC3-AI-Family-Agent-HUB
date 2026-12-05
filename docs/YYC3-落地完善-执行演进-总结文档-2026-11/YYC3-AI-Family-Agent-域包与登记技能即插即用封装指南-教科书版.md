@@ -6,7 +6,7 @@ version: v1.1.0
 created: 2026-11-16
 updated: 2026-11-16
 status: stable
-tags: [即插即用],[DomainPack],[Skills 封装],[登记层回灌],[教科书]
+tags: [即插即用, DomainPack, Skills 封装, 登记层回灌, 教科书]
 category: engineering-guide
 language: zh-CN
 ---

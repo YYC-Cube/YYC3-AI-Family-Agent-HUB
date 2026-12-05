@@ -549,7 +549,7 @@ src/
 
 - [YYC3-AI-FAmily-架构设计](../02-YYC3-AI-FAmily-项目规划-架构设计/02-01-AI-FAmily-架构设计/README.md)
 - [YYC3-AI-FAmily-实施顺序规划](../01-YYC3-AI-FAmily-项目启动-规划阶段/01-01-AI-FAmily-项目规划/README.md)
-- [YYC3-CP-IM-项目总览手册](/Users/yanyu/Documents/YYC3-CloudPivot-Intelli-Matrix/docs/00-YYC3-CP-IM-项目总览-目录索引/001-CP-IM-目录索引-项目总览手册.md)
+- `YYC3-CP-IM-项目总览手册`（⚠ 外部依赖：目标 `/Users/yanyu/Documents/YYC3-CloudPivot-Intelli-Matrix/docs/00-YYC3-CP-IM-项目总览-目录索引/001-CP-IM-目录索引-项目总览手册.md` 不在本工作区）
 
 ## 变更历史
 

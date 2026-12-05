@@ -6,7 +6,7 @@ version: v1.0.0
 created: 2026-11-01
 updated: 2026-11-01
 status: stable
-tags: [域包生产],[复用提示词],[DomainPack],[行业扩张]
+tags: [域包生产, 复用提示词, DomainPack, 行业扩张]
 category: prompt-template
 language: zh-CN
 ---

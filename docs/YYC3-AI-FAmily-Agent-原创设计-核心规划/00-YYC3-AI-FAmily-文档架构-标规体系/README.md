@@ -89,7 +89,7 @@ scope: document-architecture
 - [原创设计-核心规划总索引](../README.md) — 家族原创设计蓝图（10 大分类 / 226 分片）
 - [离线知识中枢](../YYC3-AI-FAmily-原创设计-HUB-OFFLINE.html) — 全量文档单文件离线浏览
 - [项目核心-规划设计](../../YYC3-AI-FAmily-Agent-项目核心-规划设计/README.md) — 项目核心规划
-- [设计规划-部署指导](../../YYC3-AI-FAmily-Agent-设计规划-部署指导/README.md) — 部署指导
+- `设计规划-部署指导`（⚠ 未完成：目标 `../../YYC3-AI-FAmily-Agent-设计规划-部署指导/README.md` 尚未编写） — 部署指导
 - [文档架构-标规体系（工作区副本）](../../YYC3-AI-FAmily-Agent-文档架构-标规体系/README.md) — 标规体系归档
 
 ---

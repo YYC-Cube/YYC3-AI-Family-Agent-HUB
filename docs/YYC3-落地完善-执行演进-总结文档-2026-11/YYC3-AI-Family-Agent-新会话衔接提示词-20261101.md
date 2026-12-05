@@ -6,7 +6,7 @@ version: v1.0.0
 created: 2026-11-01
 updated: 2026-11-01
 status: stable
-tags: [衔接提示词],[会话交接],[新会话启动]
+tags: [衔接提示词, 会话交接, 新会话启动]
 category: handoff-prompt
 language: zh-CN
 ---
