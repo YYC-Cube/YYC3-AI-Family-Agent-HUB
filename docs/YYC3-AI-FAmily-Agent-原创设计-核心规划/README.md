@@ -74,7 +74,7 @@ scope: design
 ## 六、配套目录
 
 - [文档架构-标规体系](./00-YYC3-AI-FAmily-文档架构-标规体系/README.md) — 本库执行的标准来源
-- [设计规划-部署指导](../YYC3-AI-FAmily-Agent-设计规划-部署指导/README.md)
+- `设计规划-部署指导`（⚠ 未完成：目标 `../YYC3-AI-FAmily-Agent-设计规划-部署指导/README.md` 尚未编写）
 - [项目核心-规划设计](../YYC3-AI-FAmily-Agent-项目核心-规划设计/README.md)
 
 ---

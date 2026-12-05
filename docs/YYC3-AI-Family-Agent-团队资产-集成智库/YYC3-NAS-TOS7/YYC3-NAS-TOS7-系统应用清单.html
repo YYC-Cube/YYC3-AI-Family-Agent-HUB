@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>YYC³ NAS 系统应用清单 · YYC³</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='6' fill='url(%23g)'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='18' font-weight='700' font-family='sans-serif' fill='%23fff'%3EY%3C/text%3E%3C/svg%3E" />
+<style>
+:root{--bg:#0a0a0f;--bg2:#12121a;--bg3:#1a1a2e;--surface:rgba(255,255,255,.03);--surface-hover:rgba(255,255,255,.06);--border:rgba(255,255,255,.08);--border-hover:rgba(255,255,255,.15);--text:#f1f1f6;--text2:rgba(255,255,255,.65);--text3:rgba(255,255,255,.35);--accent-v:#8b5cf6;--accent-c:#06b6d4;--accent-e:#22c55e;--accent-r:#ef4444;--radius:14px;--radius-sm:8px;--shadow:0 4px 24px rgba(0,0,0,.3);--font:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--mono:'SF Mono','Fira Code',Consolas,monospace}
+.light{--bg:#f5f5f0;--bg2:#e8e8e3;--bg3:#ddd;--surface:rgba(0,0,0,.02);--surface-hover:rgba(0,0,0,.05);--border:rgba(0,0,0,.08);--border-hover:rgba(0,0,0,.15);--text:#1a1a2e;--text2:rgba(0,0,0,.55);--text3:rgba(0,0,0,.3);--shadow:0 4px 24px rgba(0,0,0,.08)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--font);background:var(--bg);color:var(--text);overflow-x:hidden}
+::selection{background:rgba(139,92,246,.3);color:#fff}
+:focus-visible{outline:2px solid var(--accent-c);outline-offset:2px;border-radius:4px}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:var(--border-hover);border-radius:3px}
+.layout{display:flex;min-height:100vh}
+/* ══ Sidebar ══ */
+.sidebar{width:250px;flex-shrink:0;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;transition:transform .3s ease;z-index:50}
+.sb-header{padding:18px 16px 12px;border-bottom:1px solid var(--border)}
+.sb-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.sb-logo-icon{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,var(--accent-v),var(--accent-c));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;color:#fff;flex-shrink:0}
+.sb-logo-text{font-size:14px;font-weight:700;line-height:1.2}
+.sb-logo-sub{font-size:10px;color:var(--text3);margin-top:2px}
+.sb-search{padding:12px 14px;position:relative;border-bottom:1px solid var(--border)}
+.sb-search svg{position:absolute;left:26px;top:50%;transform:translateY(-56%);width:14px;height:14px;color:var(--text3)}
+.sb-search input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px 8px 32px;color:var(--text);font-size:12px;font-family:var(--font);outline:none;transition:border-color .2s}
+.sb-search input:focus{border-color:var(--accent-c)}
+.sb-stats{padding:12px 16px;border-bottom:1px solid var(--border)}
+.sb-stat-row{display:flex;justify-content:space-between;font-size:11px;color:var(--text2);padding:3px 0}
+.sb-stat-row b{color:var(--text);font-weight:600}
+.sb-nav{flex:1;overflow-y:auto;padding:10px 10px 20px}
+.sb-group{margin-bottom:4px}
+.sb-cat{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:var(--radius-sm);cursor:pointer;font-size:12px;color:var(--text2);transition:all .18s;text-decoration:none;border:1px solid transparent}
+.sb-cat:hover{background:var(--surface-hover);color:var(--text)}
+.sb-cat.active{background:var(--surface-hover);color:var(--text);border-color:var(--border)}
+.sb-cat-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.sb-cat-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb-cat-count{font-size:10px;color:var(--text3);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:0 7px;line-height:16px}
+.sb-foot{padding:12px 16px;border-top:1px solid var(--border);font-size:10px;color:var(--text3);line-height:1.6}
+/* ══ Main / Topbar ══ */
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;gap:14px;padding:12px 22px;border-bottom:1px solid var(--border);background:var(--bg2);position:sticky;top:0;z-index:40}
+.btn-menu{display:none;background:none;border:none;color:var(--text2);cursor:pointer;padding:4px}
+.btn-menu svg{width:20px;height:20px}
+.topbar-title{font-size:15px;font-weight:700}
+.topbar-subtitle{font-size:11px;color:var(--text3);margin-top:1px}
+.topbar-search{margin-left:auto;position:relative;display:flex;align-items:center}
+.topbar-search input{width:220px;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:7px 14px;color:var(--text);font-size:12px;font-family:var(--font);outline:none;transition:all .2s}
+.topbar-search input:focus{border-color:var(--accent-c);width:260px}
+.topbar-time{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text2);font-family:var(--mono)}
+.tt-dot{width:7px;height:7px;border-radius:50%;background:var(--accent-e);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.btn-theme{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text2);cursor:pointer;padding:7px 9px;transition:all .2s;display:flex;align-items:center}
+.btn-theme:hover{color:var(--text);border-color:var(--border-hover)}
+.btn-theme svg{width:15px;height:15px}
+/* ══ Dashboard ══ */
+.dashboard{padding:26px 26px 60px;max-width:1500px;width:100%;margin:0 auto}
+.dash-badge{display:inline-flex;align-items:center;gap:7px;font-size:11px;color:var(--accent-c);background:rgba(6,182,212,.08);border:1px solid rgba(6,182,212,.25);border-radius:16px;padding:4px 12px;margin-bottom:12px}
+.dash-badge svg{width:13px;height:13px}
+.dash-title{font-size:24px;font-weight:800;letter-spacing:-.3px;margin-bottom:6px}
+.dash-desc{font-size:13px;color:var(--text2);line-height:1.7;max-width:860px;margin-bottom:18px}
+.dash-stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 20px;display:flex;flex-direction:column;gap:2px;min-width:104px}
+.stat-num{font-size:22px;font-weight:800;font-family:var(--mono);color:var(--accent-c)}
+.stat-label{font-size:10px;color:var(--text3);letter-spacing:.5px}
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filter-btn{background:var(--surface);border:1px solid var(--border);border-radius:18px;color:var(--text2);font-size:12px;font-family:var(--font);padding:6px 15px;cursor:pointer;transition:all .2s}
+.filter-btn:hover{border-color:var(--border-hover);color:var(--text)}
+.filter-btn.active{background:var(--surface-hover);border-color:var(--accent-c);color:var(--accent-c)}
+/* ══ Category sections + cards ══ */
+.cat-section{margin-bottom:30px}
+.cat-section.hidden{display:none}
+.cat-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.cat-icon{font-size:16px}
+.cat-name{font-size:15px;font-weight:700}
+.cat-count{font-size:11px;color:var(--text3);background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:2px 10px}
+.cat-line{flex:1;height:1px;background:var(--border)}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.guide-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;position:relative;overflow:hidden;transition:all .25s ease;display:flex;flex-direction:column;gap:9px;animation:fadeUp .4s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.guide-card:hover{transform:translateY(-2px);border-color:var(--border-hover);box-shadow:var(--shadow);background:var(--surface-hover)}
+.guide-card.hidden{display:none}
+.gc-bar{position:absolute;top:0;left:0;right:0;height:3px}
+.gc-head{display:flex;align-items:flex-start;gap:11px}
+.gc-icon{width:38px;height:38px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px}
+.gc-info{flex:1;min-width:0}
+.gc-title{font-size:14px;font-weight:700;margin-bottom:2px;line-height:1.3}
+.gc-en{font-size:10px;color:var(--text3);font-family:var(--mono)}
+.gc-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.gc-tag{font-size:9px;padding:1px 7px;border-radius:4px;font-weight:600}
+.gc-tag.ok{background:rgba(34,197,94,.12);color:#22c55e}
+.gc-tag.no{background:rgba(239,68,68,.12);color:#ef4444}
+.gc-tag.star{background:rgba(245,158,11,.12);color:#f59e0b}
+.gc-tag.sys{background:rgba(139,92,246,.12);color:#a78bfa}
+.gc-tag.dock{background:rgba(6,182,212,.12);color:#06b6d4}
+.gc-port{font-size:9px;color:var(--text3);font-family:var(--mono);padding:1px 6px;border:1px solid var(--border);border-radius:4px}
+.gc-desc{font-size:12px;color:var(--text2);line-height:1.55}
+.gc-combo{font-size:11px;color:var(--text3);line-height:1.5;border-top:1px dashed var(--border);padding-top:8px}
+.gc-combo b{color:var(--text2);font-weight:600}
+.gc-links{display:flex;gap:6px;flex-wrap:wrap}
+.gc-link{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:600;text-decoration:none;border-radius:6px;padding:3px 9px;white-space:nowrap;transition:all .2s}
+.gc-link.ledger{color:#a78bfa;border:1px solid rgba(139,92,246,.35);background:rgba(139,92,246,.1)}
+.gc-link.ledger:hover{background:rgba(139,92,246,.22)}
+.gc-link.docs{color:#22d3ee;border:1px solid rgba(6,182,212,.35);background:rgba(6,182,212,.08)}
+.gc-link.docs:hover{background:rgba(6,182,212,.18)}
+.gc-link.git{color:#22c55e;border:1px solid rgba(34,197,94,.35);background:rgba(34,197,94,.08)}
+.gc-link.git:hover{background:rgba(34,197,94,.18)}
+.gc-link.none{color:var(--text3);border:1px dashed var(--border);background:transparent;cursor:default}
+/* ══ §15 信息面板 ══ */
+.info-panel{margin-top:34px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+.ip-head{padding:14px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;background:var(--surface-hover)}
+.ip-head b{font-size:14px}
+.ip-head span{font-size:11px;color:var(--text3)}
+.ip-body{padding:18px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.ip-block{min-width:0}
+.ip-block h4{font-size:12px;color:var(--accent-c);margin-bottom:8px;letter-spacing:.5px}
+.ip-block table{width:100%;border-collapse:collapse;font-size:11px}
+.ip-block td{padding:4px 6px;border-bottom:1px dashed var(--border);color:var(--text2)}
+.ip-block td:first-child{color:var(--text);white-space:nowrap;font-weight:600}
+.ip-tags{display:flex;flex-wrap:wrap;gap:6px}
+.ip-tag{font-size:10px;padding:2px 9px;border-radius:10px;border:1px solid var(--border);color:var(--text2);background:var(--bg2)}
+.ip-tag b{color:var(--accent-c)}
+.ip-warn{font-size:11px;color:#f59e0b;line-height:1.8}
+/* ══ Responsive ══ */
+@media(max-width:900px){
+.sidebar{position:fixed;left:0;top:0;bottom:0;transform:translateX(-100%)}
+.sidebar.open{transform:none;box-shadow:var(--shadow)}
+.btn-menu{display:block}
+.topbar-search input{width:140px}
+.dashboard{padding:18px 14px 50px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-header">
+      <a class="sb-logo" href="#" onclick="filterCat('all');return false">
+        <div class="sb-logo-icon">Y</div>
+        <div>
+          <div class="sb-logo-text">YYC³ NAS 应用清单</div>
+          <div class="sb-logo-sub">TOS 7 · 61 应用 · 43 运行+1 退役</div>
+        </div>
+      </a>
+    </div>
+    <div class="sb-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="sbSearch" placeholder="搜索应用 / 端口 / 搭档…" oninput="doSearch(this.value)" />
+    </div>
+    <div class="sb-stats">
+      <div class="sb-stat-row"><span>已安装</span><b id="stInstalled">—</b></div>
+      <div class="sb-stat-row"><span>未安装（推荐）</span><b id="stTodo">—</b></div>
+      <div class="sb-stat-row"><span>Docker 容器化</span><b id="stDocker">—</b></div>
+      <div class="sb-stat-row"><span>实测状态</span><b style="color:var(--accent-e)">41+1 退役</b></div>
+    </div>
+    <nav class="sb-nav" id="sbNav"></nav>
+    <div class="sb-foot">数据基线 2026-11-23 · 实测 ssh yyc3-45<br/>台账：YYC3-NAS-服务架构-设备台账/<br/>面板全量 335 项明细 → md §15</div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <button class="btn-menu" onclick="toggleSidebar()" aria-label="菜单"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+      <div>
+        <div class="topbar-title">YYC³ NAS 系统应用清单</div>
+        <div class="topbar-subtitle">三来源 · 安装状态 · 组合推荐 · 双链接</div>
+      </div>
+      <div class="topbar-search"><input type="text" id="tbSearch" placeholder="搜索应用…" oninput="crossSearch(this.value)" /></div>
+      <div class="topbar-time"><span class="tt-dot"></span><span id="clock">--:--:--</span></div>
+      <button class="btn-theme" onclick="toggleTheme()" aria-label="切换主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+    </div>
+
+    <div class="dashboard">
+      <div class="dash-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><span>40 运行 + 1 退役 · nas-×22（navidrome 已卸载）+ yyc3-×19 · 面板全量 335 项 · 已安装 54 · 2026-11-28 面板实测</span></div>
+      <h1 class="dash-title">YYC³ NAS 系统应用清单</h1>
+      <p class="dash-desc">铁威马 TOS 7 全量应用三来源全景：系统应用（TOS 内置宿主）/ Docker 镜像部署（面板 nas- 线 + 自建 yyc3- 线）/ 第三方应用。每卡标注安装状态矩阵（系统安装 · Docker · 已装/未装 · 建议）与组合推荐，双链接直达台账项目档案与上游 GitHub 仓库。完全离线可用。</p>
+      <div class="dash-stats" id="dashStats"></div>
+      <div class="filter-bar" id="filterBar"></div>
+  <div id="fullView" style="display:none"></div>
+  <div style="display:flex;gap:10px;margin-bottom:18px">
+    <button id="vCore" onclick="setView('core')" style="padding:7px 16px;border-radius:18px;border:1px solid #8b5cf6;background:#8b5cf6;color:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">三来源精视图 · 61</button>
+    <button id="vFull" onclick="setView('full')" style="padding:7px 16px;border-radius:18px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">面板全量 · 335</button>
+    <span style="font-size:11px;color:var(--text3);align-self:center">全量视图=应用中心面板 2026-11-28 实测 335 项（全部页逐屏誊录 · 已安装页核数 54 · md §十五 同步）</span>
+  </div>
+  <div id="fullView" style="display:none"></div>
+      <div id="content"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══ 数据（基线 2026-11-23；st=已装 sg=建议 2⭐/1可选/3卸载；ledger/docs 相对本文件） ══ */
+const D='YYC3-NAS-服务架构-设备台账/';
+const CATS={
+  system:{label:'🟦 系统应用',color:'#8b5cf6',desc:'TOS 内置宿主服务/系统组件'},
+  panel:{label:'🐳 Docker 面板线 nas-',color:'#06b6d4',desc:'应用中心面板安装 · 23 容器在役'},
+  self:{label:'🛠️ Docker 自建线 yyc3-',color:'#22c55e',desc:'YYC³ 自研 compose · 19 容器'},
+  todo:{label:'⭐ 未装推荐',color:'#f59e0b',desc:'应用中心有卡 · 按价值排序'},
+  third:{label:'📦 第三方应用',color:'#94a3b8',desc:'社区/第三方打包宿主'}
+};
+const APPS=[
+{id:'s01',cat:'system',name:'App Center 应用中心',icon:'🏪',sys:1,dock:0,st:1,sg:0,port:'',en:'TOS App Center',desc:'TOS 应用商店：面板安装/升级/卸载统一入口（23 Docker 应用经此管理）',combo:'Container Manager（容器应用装卸）',git:''},
+{id:'s02',cat:'system',name:'Container Manager',icon:'🐳',sys:1,dock:0,st:1,sg:0,port:'',en:'Container Manager',desc:'容器管理面板 UI（后端 dockermgr-api @ /var/api/docker.sock）；项目列表=config.json 驱动',combo:'Docker Engine、全部 Docker 应用',git:''},
+{id:'s03',cat:'system',name:'Docker Engine',icon:'⚙️',sys:1,dock:0,st:1,sg:0,port:'',en:'dockerd',desc:'容器引擎（TOSDaemon 主链拉起，live-restore=true；buildx v0.17.1 已补装）',combo:'Container Manager',git:'https://github.com/moby/moby'},
+{id:'s04',cat:'system',name:'影视',icon:'🎬',sys:1,dock:0,st:1,sg:0,port:'',en:'TOS Movie',desc:'= TerraMaster 打包 Jellyfin Server 10.11.11.04（宿主 :8098 基路径 /jellyfin/，HTTPS :9898 反代入口；向导完成+媒体库在用；管理员凭据待落 api-keys.env）',combo:'nas-seerr（setup 可推进）、Photos、DLNA 推流',git:''},
+{id:'s05',cat:'system',name:'Photos',icon:'🖼️',sys:1,dock:0,st:1,sg:0,port:'',en:'TOS Photos',desc:'照片/视频时间线备份与相册分享，手机备份入口',combo:'RustFS（冷热分层冷备）',git:''},
+{id:'s06',cat:'system',name:'文件管理 / 存储管理 / 全局搜索 / 文本编辑器',icon:'📁',sys:1,dock:0,st:1,sg:0,port:'',en:'TOS File Suite',desc:'TOS 基础文件与存储套件（SMB/NFS 直连基础）',combo:'全部文件类应用',git:''},
+{id:'s07',cat:'system',name:'Web Server',icon:'🌐',sys:1,dock:0,st:1,sg:0,port:'8080',en:'TOS Web Server',desc:'TOS 内置 Web 托管（宿主 php 站点）；新站走 Caddy/Nginx 容器',combo:'PHP 运行时（旧站兜底）；Caddy（新站）',git:''},
+{id:'s08',cat:'system',name:'MariaDB (MySQL)',icon:'🐬',sys:1,dock:0,st:1,sg:0,port:'3306',en:'MariaDB 10.3',desc:'宿主兼容面数据库（yyc3_baby_mochen 等）；新业务一律 PG17 主库',combo:'CloudBeaver（未装⭐）/ Adminer；PG17 主库 :5433',git:'https://github.com/MariaDB/server'},
+{id:'s09',cat:'system',name:'运行时五件套（NodeJS / PHP 7.4 / 8.0 / Python / OpenJDK）',icon:'🧩',sys:1,dock:0,st:1,sg:0,port:'',en:'Runtimes',desc:'宿主运行时（PHP 当前停用）；按需启停',combo:'Web Server',git:''},
+{id:'s10',cat:'system',name:'Snapshot 快照',icon:'📸',sys:1,dock:0,st:1,sg:0,port:'',en:'TOS Snapshot',desc:'卷快照保护',combo:'TFM Backup、pgBackRest（自建 PITR）',git:''},
+{id:'s11',cat:'system',name:'TerraSync / TFM Backup / USB Copy',icon:'🔄',sys:1,dock:0,st:1,sg:0,port:'',en:'TOS Backup Suite',desc:'同步/备份/一键拷贝套件',combo:'RustFS、CloudSync',git:''},
+{id:'s12',cat:'system',name:'CloudSync / 百度网盘',icon:'☁️',sys:1,dock:0,st:1,sg:0,port:'',en:'TOS CloudSync',desc:'云端同步通道',combo:'TFM Backup',git:''},
+{id:'s13',cat:'system',name:'磁盘健康管家',icon:'💊',sys:1,dock:0,st:1,sg:0,port:'',en:'Disk Doctor',desc:'磁盘 S.M.A.R.T 监控',combo:'Grafana（时序可视化）',git:''},
+{id:'s14',cat:'system',name:'VMs 虚拟机',icon:'🖥️',sys:1,dock:0,st:1,sg:0,port:'',en:'TOS VMs',desc:'TOS 虚拟机管理',combo:'—',git:''},
+{id:'s15',cat:'system',name:'PG 数据库家族（PG17 主库 / kb / Redis 从）',icon:'🐘',sys:1,dock:0,st:1,sg:0,port:'5433',en:'YYC³ PG Family',desc:'自建宿主数据库线：PG17.11 主库（V3 NVMe，唯一写点）+ PgBouncer :6432 + pgBackRest PITR + 22 只读从',combo:'Gitea/MusAI-server 写入、CloudBeaver（未装⭐）',ledger:D+'00-生产双库衔接指导.md',git:'https://www.postgresql.org'},
+{id:'p01',ver:'2.1.0',cat:'panel',name:'nas-apprise',icon:'🔔',sys:0,dock:1,st:1,sg:0,port:'8008',en:'Apprise',desc:'统一通知出口：全渠道推送（Discord/TG/邮件），YYC³ 通知总线唯一入口',combo:'Node-RED / N8N / Alertmanager / watchdog 告警',ledger:D+'nas-line/01-apprise.md',docs:D+'appcenter-docs/apprise-terramaster-tos7-app.md',git:'https://github.com/caronc/apprise'},
+{id:'p02',ver:'2.11.4-1',cat:'panel',name:'nas-caddy',icon:'🟩',sys:0,dock:1,st:1,sg:0,port:'8002',en:'Caddy',desc:'自动 HTTPS 反代（对外/对内统一域名首选入口层）',combo:'全部 Web 应用统一入口；CloudBeaver（未装⭐）',ledger:D+'nas-line/03-caddy.md',docs:D+'appcenter-docs/caddydocker.md',git:'https://github.com/caddyserver/caddy'},
+{id:'p03',ver:'6.65.0-1',cat:'panel',name:'nas-ghost',icon:'👻',sys:0,dock:1,st:1,sg:0,port:'8003',en:'Ghost',desc:'博客 CMS（内容库 MariaDB）',combo:'MariaDB :3306、Caddy',ledger:D+'nas-line/05-ghost.md',docs:D+'appcenter-docs/ghostdocker.md',git:'https://github.com/TryGhost/Ghost'},
+{id:'p04',ver:'4.46.1',cat:'panel',name:'nas-gitbucket',icon:'🪣',sys:0,dock:1,st:1,sg:0,port:'8080',en:'GitBucket',desc:'自托管 Git 仓库（Scala 单 jar 零依赖）；旧仓转只读存档期',combo:'nas-gitea（新旧并行）',ledger:D+'nas-line/06-gitbucket.md',docs:D+'appcenter-docs/GitBucketDocker.md',git:'https://github.com/gitbucket/gitbucket'},
+{id:'p05',ver:'28.3.0-1',cat:'panel',name:'nas-gitea',icon:'🫖',sys:0,dock:1,st:1,sg:0,port:'8026',en:'Gitea',desc:'轻量 Git 服务（yyc3_gitea@PG 主库 :5433 专用账号）；APP-HUB 122 项目落仓点',combo:'PG17 主库、N8N webhook 自动部署、Verdaccio、codeserver',ledger:D+'nas-line/07-gitea.md',docs:D+'appcenter-docs/giteadocker.md',git:'https://github.com/go-gitea/gitea'},
+{id:'p06',ver:'13.3.0-1',cat:'panel',name:'nas-grafana',icon:'📊',sys:0,dock:1,st:1,sg:0,port:'8067',en:'Grafana',desc:'监控可视化面板（面板线实例；与 0379 栈 :3000 双实例并存）',combo:'InfluxDB、Prometheus（0379 栈）、磁盘健康管家',ledger:D+'nas-line/08-grafana.md',docs:D+'appcenter-docs/grafanadocker.md',git:'https://github.com/grafana/grafana'},
+{id:'p07',ver:'2.9.1',cat:'panel',name:'nas-influxdb',icon:'📈',sys:0,dock:1,st:1,sg:0,port:'8086',en:'InfluxDB',desc:'时序数据库（NAS 性能/传感器时序）',combo:'Grafana、Node-RED 数据落点',ledger:D+'nas-line/09-influxdb.md',docs:D+'appcenter-docs/InfluxDBDocker.md',git:'https://github.com/influxdata/influxdb'},
+{id:'p08',ver:'2.41.3-1',cat:'panel',name:'nas-n8n',icon:'🔄',sys:0,dock:1,st:1,sg:0,port:'8001',en:'n8n',desc:'工作流自动化（owner 已设置）；Gitea webhook→部署流→Apprise 通知',combo:'Apprise、Gitea webhook、PG 主库、Verdaccio',ledger:D+'nas-line/10-n8n.md',docs:D+'appcenter-docs/n8ndocker.md',git:'https://github.com/n8n-io/n8n'},
+{id:'p10',ver:'1.0.0',cat:'panel',name:'nas-nginx-unprivileged',icon:'🌐',sys:0,dock:1,st:1,sg:0,port:'18080',en:'NGINX Unprivileged',desc:'非 root Nginx（面板线；曾容器层损坏 force-recreate 即愈案例）',combo:'—',ledger:D+'nas-line/12-nginx-unprivileged.md',docs:D+'appcenter-docs/tm-nginx-unprivileged.md',git:'https://github.com/nginx/docker-nginx-unprivileged'},
+{id:'p11',ver:'1.29.8-1',cat:'panel',name:'nas-nginx-web',icon:'🌐',sys:0,dock:1,st:1,sg:0,port:'8090',en:'Nginx Web',desc:'反代/静态第二通道',combo:'Caddy（主入口）、yyc3-nginx',ledger:D+'nas-line/13-nginx-web.md',docs:D+'appcenter-docs/nginxdocker.md',git:'https://github.com/nginx/nginx'},
+{id:'p12',ver:'5.0.9-1',cat:'panel',name:'nas-nodered',icon:'🔴',sys:0,dock:1,st:1,sg:0,port:'8043',en:'Node-RED',desc:'低代码事件流编排（告警路由/HA 桥接试验场）',combo:'Apprise、InfluxDB、MQTT',ledger:D+'nas-line/14-nodered.md',docs:D+'appcenter-docs/nodereddocker.md',git:'https://github.com/node-red/node-red'},
+{id:'p13',ver:'3.14.7',cat:'panel',name:'nas-pydemo',icon:'🐍',sys:0,dock:1,st:1,sg:0,port:'',en:'Python Demo',desc:'Python 运行时演示容器（无端口，内部测试场景）',combo:'—',ledger:D+'nas-line/15-pydemo.md',docs:D+'appcenter-docs/pydemo.md',git:'https://github.com/python/cpython'},
+{id:'p14',ver:'8.8.0',cat:'panel',name:'nas-redis',icon:'⚡',sys:0,dock:1,st:1,sg:0,port:'6389',en:'Redis',desc:'Redis 8（对外 6389；gitbucket_default 共享网总线 13 成员）',combo:'各业务栈缓存',ledger:D+'nas-line/16-redis.md',docs:D+'appcenter-docs/RedisDocker.md',git:'https://github.com/redis/redis'},
+{id:'p15',ver:'1.0.1-2',cat:'panel',name:'nas-rustfs',icon:'🗄️',sys:0,dock:1,st:1,sg:0,port:'9000',en:'RustFS',desc:'S3 兼容对象存储（备份仓/冷备层）',combo:'pgBackRest PITR、Photos 冷备、TFM Backup',ledger:D+'nas-line/17-rustfs.md',docs:D+'appcenter-docs/rustfs.md',git:'https://github.com/rustfs/rustfs'},
+{id:'p16',ver:'1.5.6',cat:'panel',name:'nas-bazarr',icon:'💬',sys:0,dock:1,st:1,sg:0,port:'6767',en:'Bazarr',desc:'字幕自动匹配下载（中文字幕刚需）',combo:'Seerr、Radarr/Sonarr（未装）、影视',ledger:D+'nas-line/02-bazarr.md',docs:D+'appcenter-docs/bazarrDocker.md',git:'https://github.com/morpheus65535/bazarr'},
+{id:'p17',ver:'4.145.2-1',cat:'panel',name:'nas-codeserver',icon:'💻',sys:0,dock:1,st:1,sg:0,port:'8035',en:'code-server',desc:'Web VS Code（密码入口内置）',combo:'Gitea（在线改码直推）、N8N',ledger:D+'nas-line/04-codeserver.md',docs:D+'appcenter-docs/codeserverdocker.md',git:'https://github.com/coder/code-server'},
+{id:'p18',ver:'1.2026.10-2',cat:'panel',name:'nas-plantuml',icon:'📐',sys:0,dock:1,st:1,sg:0,port:'8152',en:'PlantUML Server',desc:'PlantUML 图表渲染服务',combo:'Trilium（文档配图）、Gitea（repo 渲染）',docs:D+'appcenter-docs/plantumldocker.md',git:'https://github.com/plantuml/plantuml'},
+{id:'p19',ver:'0.26.6-1',cat:'panel',name:'nas-pocketbase',icon:'⚡',sys:0,dock:1,st:1,sg:0,port:'8085',en:'PocketBase（面板版）',desc:'单文件 BaaS（Auth+DB+文件+实时订阅）——⭐ 2026-11-23 裁决：应用中心面板版为权威现役实例；superuser=admin@yyc3.local 已同步权威凭据（登录验证 200）',combo:'快速原型后端、Apprise；yyc3-pocketbase 已退役（台账 §13.2）',docs:D+'appcenter-docs/pocketbasedocker.md',git:'https://github.com/pocketbase/pocketbase'},
+{id:'p20',ver:'3.3.0',cat:'panel',name:'nas-seerr',icon:'🎟️',sys:0,dock:1,st:1,sg:0,port:'5055',en:'Seerr (Jellyseerr)',desc:'追剧点单管理（Jellyfin 生态）——✅ 初始化完成：Jellyfin yyc3 授权打通（:8098+/jellyfin/ 基路径），owner=china@0379.email（Plex/Jellyfin 双绑）',combo:'Jellyfin（未装⭐）、Radarr（未装）、Bazarr',ledger:D+'nas-line/18-seerr.md',docs:D+'appcenter-docs/SeerrDocker.md',git:'https://github.com/seerr-team/seerr'},
+{id:'p21',ver:'0.103.0-1',cat:'panel',name:'nas-trilium',icon:'📝',sys:0,dock:1,st:1,sg:0,port:'8044',en:'Trilium Notes',desc:'层级笔记知识库',combo:'Gitea（笔记仓备份）、APP-HUB',ledger:D+'nas-line/19-trilium.md',docs:D+'appcenter-docs/triliumdocker.md',git:'https://github.com/TriliumNext/Trilium'},
+{id:'p22',ver:'7.1.0-1',cat:'panel',name:'nas-verdaccio',icon:'📦',sys:0,dock:1,st:1,sg:0,port:'8007',en:'Verdaccio',desc:'npm 私有仓库（@yyc3 包发布点）',combo:'Gitea、codeserver',ledger:D+'nas-line/20-verdaccio.md',docs:D+'appcenter-docs/verdacciodocker.md',git:'https://github.com/verdaccio/verdaccio'},
+{id:'p24',ver:'5.4.2',cat:'panel',name:'nas-adminer',icon:'🗂️',sys:0,dock:1,st:1,sg:0,port:'8066',en:'Adminer',desc:'单文件数据库管理 Web 客户端（2026-11-24 面板新装，healthy）',combo:'MariaDB/PG 主库（临时管理操作）',git:'https://github.com/vrana/adminer'},
+{id:'p25',ver:'v1.2.57',cat:'panel',name:'nas-kanboard',icon:'📋',sys:0,dock:1,st:1,sg:0,port:'',en:'Kanboard',desc:'看板项目管理（2026-11-24 面板新装，healthy）',combo:'Gitea（Issue 联动潜力）',git:'https://github.com/kanboard/kanboard'},
+{id:'p23',ver:'1.21.4（钉版）',cat:'self',name:'yyc3-mediamtx',icon:'📡',sys:0,dock:1,st:1,sg:0,port:'8888',en:'MediaMTX',desc:'RTSP/RTMP/HLS/WebRTC 低延迟流媒体（host 网；钉版 1.21.4）。**2026-11-26 归位改名 yyc3-**：自建 compose 部署应 yyc3- 命名（目录/容器/compose 全链改名）',combo:'影视、摄像头直播链',git:'https://github.com/bluenviron/mediamtx'},
+{id:'y01',cat:'self',name:'yyc3-0379-world',icon:'🌍',sys:0,dock:1,st:1,sg:0,port:'8000/3000/3100',en:'0379 World Gateway',desc:'AI 世界网关栈×7：gateway（多模型路由/鉴权/回退）+ PG/Redis + 可观测四件套；部署真身=deploy/nas/docker-compose.yml 单文件（2026-11-23 单文件化根治面板红字）',combo:'Ollama 双 Mac 动态路由、Alertmanager→Apprise',ledger:D+'yyc3-line/01-0379-world.md'},
+{id:'y02',cat:'self',name:'yyc3-musai',icon:'🎶',sys:0,dock:1,st:1,sg:0,port:'20101/25101',en:'MusAI',desc:'MusAI 音乐 AI 业务栈×4（前端/后端/MySQL/Redis；musai_internal 内网；现役单文件 docker-compose.yml）',combo:'PG 主库（musai_app_rw）、yyc3-music-api',ledger:D+'yyc3-line/02-musai.md'},
+{id:'y03',cat:'self',name:'yyc3-musai-server',icon:'🎸',sys:0,dock:1,st:1,sg:0,port:'',en:'MusAI Server',desc:'MusAI 服务端（写 PG 主库 :5433）',combo:'PG17 主库、yyc3-musai',ledger:D+'yyc3-line/03-musai-server.md'},
+{id:'y04',cat:'self',name:'yyc3-music-api',icon:'🎧',sys:0,dock:1,st:1,sg:0,port:'',en:'Music API',desc:'音乐 API（host 网直通）',combo:'yyc3-musai、nas-navidrome',ledger:D+'yyc3-line/04-music-api.md'},
+{id:'y05',cat:'self',name:'yyc3-leisure-api',icon:'🎲',sys:0,dock:1,st:1,sg:0,port:'3001',en:'Leisure API',desc:'娱乐 API 栈×3（api + redis + frpc 内网穿透出口）',combo:'frp 隧道、Caddy',ledger:D+'yyc3-line/05-leisure-api.md'},
+{id:'y06',cat:'self',name:'yyc3-nginx',icon:'🌐',sys:0,dock:1,st:1,sg:0,port:'8081',en:'APP-HUB Nginx',desc:'APP-HUB 展示托管（122 项目指南）',combo:'Gitea、Caddy',ledger:D+'yyc3-line/06-nginx.md',git:'https://github.com/nginx/nginx'},
+{id:'y07',cat:'self',name:'yyc3-pocketbase',icon:'⚡',sys:0,dock:1,st:2,sg:3,port:'8091',en:'PocketBase（自建·退役）',desc:'🔒 2026-11-23 裁决退役：PocketBase 属应用中心 Docker 项目，面板版（nas-pocketbase :8085）为权威。容器已停+watchdog.skip 豁免，数据保留 /Volume3/docker/yyc3-pocketbase/（RETIRED 标注）',combo:'历史档案；现役=nas-pocketbase :8085',ledger:D+'yyc3-line/08-pocketbase.md',git:'https://github.com/pocketbase/pocketbase'},
+{id:'y08',cat:'self',name:'yyc3-wireguard',icon:'🛡️',sys:0,dock:1,st:1,sg:0,port:'51820/udp',en:'WireGuard',desc:'WireGuard VPN 隧道（host 网；与 Tailscale 双通道组网互补）',combo:'Tailscale',ledger:D+'yyc3-line/07-wireguard.md',git:'https://github.com/linuxserver/docker-wireguard'},
+{id:'t01',cat:'todo',name:'Jellyfin',icon:'🍿',sys:1,dock:0,st:1,sg:0,port:'8098/:9898 反代',en:'Jellyfin（TOS 影视卡）',desc:'✅ 已满足：TOS「影视」卡 = TerraMaster 打包 Jellyfin 10.11.11.04（宿主进程非 Docker，基路径 /jellyfin/；凭据待落 JELLYFIN_*）',combo:'nas-seerr（点单）、nas-bazarr（字幕）',git:'https://github.com/jellyfin/jellyfin'},
+{id:'t02',cat:'todo',name:'CloudBeaver',icon:'🦫',sys:0,dock:1,st:0,sg:2,port:'8060',en:'CloudBeaver',desc:'生产双库统一 Web 管理台（PG17 :5433 + MariaDB :3306 一套 GUI）；面板版曾有 force-HTTPS 死循环（修复手册=台账 21-cloudbeaver）',combo:'PG17 主库、MariaDB；Caddy（HTTPS 入口）',ledger:D+'nas-line/21-cloudbeaver.md',git:'https://github.com/dbeaver/cloudbeaver'},
+{id:'t03',cat:'todo',name:'Vaultwarden',icon:'🔐',sys:0,dock:1,st:0,sg:2,port:'8222',en:'Vaultwarden',desc:'自托管密码管理（Bitwarden 兼容，轻量 Rust 实现）',combo:'Tailscale（仅 TS 网访问）、TFM Backup',git:'https://github.com/dani-garcia/vaultwarden'},
+{id:'t04',cat:'todo',name:'Uptime-Kuma',icon:'📶',sys:0,dock:1,st:0,sg:2,port:'8223',en:'Uptime Kuma',desc:'自托管服务拨测监控面板（HTTP/TCP/关键词）',combo:'nas-apprise（故障通知）、Grafana',git:'https://github.com/louislam/uptime-kuma'},
+{id:'t05',cat:'todo',name:'Radarr / Sonarr',icon:'🎫',sys:0,dock:1,st:0,sg:1,port:'7878/8989',en:'Radarr + Sonarr',desc:'影片/剧集自动化下载管理（*arr 全家桶核心）',combo:'nas-seerr、nas-bazarr、qBittorrent（未装）',git:'https://github.com/Radarr/Radarr'},
+{id:'t06',cat:'todo',name:'qBittorrent',icon:'🧲',sys:0,dock:1,st:0,sg:1,port:'8085+',en:'qBittorrent',desc:'BT 下载器（Web UI）——注意避开 nas-pocketbase :8085 占用',combo:'Radarr/Sonarr、Seerr',git:'https://github.com/qbittorrent/qBittorrent'},
+{id:'t07',cat:'todo',name:'Nextcloud',icon:'☁️',sys:0,dock:1,st:0,sg:1,port:'8224',en:'Nextcloud',desc:'私有云盘/协作；TOS 文件管理已覆盖基础场景，重协作再装',combo:'RustFS、Photos',git:'https://github.com/nextcloud/server'},
+{id:'t08',cat:'todo',name:'Home Assistant',icon:'🏠',sys:0,dock:1,st:0,sg:1,port:'8123',en:'Home Assistant',desc:'智能家居中枢',combo:'Node-RED、MediaMTX（摄像头）',git:'https://github.com/home-assistant/core'},
+{id:'t09',cat:'todo',name:'AdGuard Home',icon:'🛡️',sys:0,dock:1,st:0,sg:2,port:'8153',en:'AdGuard Home',desc:'全屋 DNS 去广告/防追踪（P0 首位：一次配置全设备生效）',combo:'Caddy、全家族设备 DNS',git:'https://github.com/AdguardTeam/AdGuardHome'},
+{id:'t10',cat:'todo',name:'Authentik',icon:'🔑',sys:0,dock:1,st:0,sg:2,port:'8154',en:'Authentik',desc:'统一登录与 2FA（服务多时避免口令散落；P0）',combo:'Caddy 反代层、全部 Web 应用',git:'https://github.com/goauthentik/authentik'},
+{id:'t11',cat:'todo',name:'Duple Backup + Vault',icon:'💾',sys:0,dock:1,st:0,sg:2,port:'',en:'Duple Backup',desc:'TOS 原生异地/离线备份（P0：与已装 Snapshot 组成 3-2-1 策略缺口补位）',combo:'Snapshot、CloudSync、RustFS',git:''},
+{id:'t12',cat:'todo',name:'Paperless-ngx',icon:'📚',sys:0,dock:1,st:0,sg:1,port:'8155',en:'Paperless-ngx',desc:'票据文档 OCR 归档（P1 亮点，应用中心可直接装）',combo:'RustFS、Trilium',git:'https://github.com/paperless-ngx/paperless-ngx'},
+{id:'d01',cat:'third',name:'IT-Tools（社区版 shh1-it-tools）',icon:'🧰',sys:1,dock:0,st:1,sg:1,port:'8525',en:'IT-Tools',desc:'开发者瑞士军刀 80+ 小工具（社区宿主服务）；与 codeserver 收敛二选一',combo:'codeserver（容器版替代）',git:'https://github.com/CorentinTh/it-tools'},
+{id:'d02',cat:'third',name:'Navidrome Music Server（旧版卡）',icon:'🎵',sys:1,dock:0,st:1,sg:3,port:'',en:'Navidrome Legacy',desc:'旧版音乐服务残留卡（宿主进程已 stop+disable，容器版接管）——✗ 建议面板卸载旧卡',combo:'nas-navidrome（新版已接管 :10029）',git:'https://github.com/navidrome/navidrome'}
+];
+
+/* ══ 渲染 ══ */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function statTags(a){
+  let h='';
+  if(a.ver)h+='<span class="gc-tag dock">v'+esc(a.ver)+'</span>';
+  h+=a.sys?'<span class="gc-tag sys">系统安装 ■</span>':'<span class="gc-tag sys" style="opacity:.45">系统安装 □</span>';
+  h+=a.dock?'<span class="gc-tag dock">Docker ■</span>':'<span class="gc-tag dock" style="opacity:.45">Docker □</span>';
+  h+=a.st===2?'<span class="gc-tag no">退役 🔒</span>':(a.st?'<span class="gc-tag ok">已安装 ✅</span>':'<span class="gc-tag no">未安装 ❌</span>');
+  if(a.sg===2)h+='<span class="gc-tag star">建议 ⭐</span>';else if(a.sg===1)h+='<span class="gc-tag star" style="opacity:.7">可选 □</span>';else if(a.sg===3)h+='<span class="gc-tag no">✗ 建议卸载</span>';
+  if(a.port)h+='<span class="gc-port">'+esc(a.port)+'</span>';
+  return h;
+}
+function linkTags(a){
+  let h='<div class="gc-links">';
+  if(a.ledger)h+='<a class="gc-link ledger" href="'+esc(a.ledger)+'">📄 项目档案</a>';
+  if(a.docs)h+='<a class="gc-link docs" href="'+esc(a.docs)+'">📋 应用文档</a>';
+  if(a.git)h+='<a class="gc-link git" href="'+esc(a.git)+'" target="_blank" rel="noopener">⭐ GitHub</a>';
+  if(!a.ledger&&!a.docs&&!a.git)h+='<span class="gc-link none">TOS 内置 · 无外部链接</span>';
+  return h+'</div>';
+}
+function render(){
+  const inst=APPS.filter(a=>a.st===1).length,todo=APPS.filter(a=>!a.st).length,ret=APPS.filter(a=>a.st===2).length,dock=APPS.filter(a=>a.dock&&a.st!==2).length;
+  document.getElementById('stInstalled').textContent=inst+' / '+APPS.length;
+  document.getElementById('stTodo').textContent=todo;
+  document.getElementById('stDocker').textContent=dock+' 容器化';
+  document.getElementById('dashStats').innerHTML=
+    '<div class="stat-card"><span class="stat-num">'+APPS.length+'</span><span class="stat-label">应用总数</span></div>'+
+    '<div class="stat-card"><span class="stat-num">'+inst+'</span><span class="stat-label">已安装 ✅</span></div>'+
+    '<div class="stat-card"><span class="stat-num">'+dock+'</span><span class="stat-label">Docker 容器化</span></div>'+
+    '<div class="stat-card"><span class="stat-num">'+Object.keys(CATS).length+'</span><span class="stat-label">来源分类</span></div>'+
+    '<div class="stat-card"><span class="stat-num">41+1</span><span class="stat-label">运行+退役</span></div>'+
+    '<div class="stat-card"><span class="stat-num">335</span><span class="stat-label">面板全量(实测)</span></div>';
+  const fb=document.getElementById('filterBar');
+  fb.innerHTML='<button class="filter-btn active" data-cat="all" onclick="filterCat(\'all\',this)">全部 '+APPS.length+'</button>'+
+    Object.entries(CATS).map(([k,c])=>{const n=APPS.filter(a=>a.cat===k).length;return '<button class="filter-btn" data-cat="'+k+'" onclick="filterCat(\''+k+'\',this)">'+c.label+' '+n+'</button>'}).join('');
+  let html='';
+  for(const[k,c]of Object.entries(CATS)){
+    const list=APPS.filter(a=>a.cat===k);
+    if(!list.length)continue;
+    html+='<div class="cat-section" data-cat="'+k+'"><div class="cat-header"><span class="cat-icon">'+c.label.split(' ')[0]+'</span><span class="cat-name">'+c.label.substring(c.label.indexOf(' ')+1)+'</span><span class="cat-count">'+list.length+' 项 · '+c.desc+'</span><div class="cat-line"></div></div><div class="card-grid">';
+    list.forEach((a,i)=>{
+      const key=esc((a.name+' '+a.en+' '+a.desc+' '+a.combo+' '+(a.port||'')).toLowerCase());
+      html+='<div class="guide-card" style="animation-delay:'+Math.min(i*40,400)+'ms" data-name="'+key+'">'+
+        '<div class="gc-bar" style="background:'+c.color+'"></div>'+
+        '<div class="gc-head"><div class="gc-icon" style="background:'+c.color+'22">'+a.icon+'</div><div class="gc-info">'+
+        '<div class="gc-title">'+esc(a.name)+'</div><div class="gc-en">'+esc(a.en)+'</div>'+
+        '<div class="gc-meta">'+statTags(a)+'</div></div></div>'+
+        '<div class="gc-desc">'+esc(a.desc)+'</div>'+
+        '<div class="gc-combo"><b>组合推荐：</b>'+esc(a.combo)+'</div>'+
+        linkTags(a)+'</div>';
+    });
+    html+='</div></div>';
+  }
+  document.getElementById('content').innerHTML=html+INFO_PANEL;
+  const nav=document.getElementById('sbNav');
+  nav.innerHTML='<div class="sb-group"><a class="sb-cat active" data-cat="all" href="#" onclick="filterCat(\'all\');return false"><span class="sb-cat-dot" style="background:linear-gradient(135deg,var(--accent-v),var(--accent-c))"></span><span class="sb-cat-name">全部应用</span><span class="sb-cat-count">'+APPS.length+'</span></a></div>'+
+    Object.entries(CATS).map(([k,c])=>{const n=APPS.filter(a=>a.cat===k).length;return '<div class="sb-group"><a class="sb-cat" data-cat="'+k+'" href="#" onclick="filterCat(\''+k+'\');return false"><span class="sb-cat-dot" style="background:'+c.color+'"></span><span class="sb-cat-name">'+c.label+'</span><span class="sb-cat-count">'+n+'</span></a></div>'}).join('')
+    /* ── 面板全量段（2026-11-28 实测 335 · 九分类，点击切全量视图过滤）── */
+    +'<div class="sb-group" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)"><div style="font-size:11px;color:var(--text3);padding:2px 10px 6px;font-weight:600">面板全量 · '+PANEL_FULL.total+'（'+(PANEL_FULL.generated||'')+' 实测）</div>'
+    +'<a class="sb-cat" data-full="all" href="#" onclick="setFullCat(\'all\');return false"><span class="sb-cat-dot" style="background:#8b5cf6"></span><span class="sb-cat-name">面板全部应用</span><span class="sb-cat-count">'+PANEL_FULL.total+'</span></a></div>'
+    +PANEL_FULL.cats.map(c=>'<div class="sb-group"><a class="sb-cat" data-full="'+c.cat+'" href="#" onclick="setFullCat(\''+c.cat+'\');return false"><span class="sb-cat-dot" style="background:'+((FULL_CAT_META[c.cat]||{}).color||'#64748b')+'"></span><span class="sb-cat-name">'+((FULL_CAT_META[c.cat]||{}).icon||'')+' '+c.cat+'</span><span class="sb-cat-count">'+c.count+'</span></a></div>').join('');
+}
+/* ══ §15 信息面板（对齐 md §15：分类分布 / 不建议 / 资源建议） ══ */
+const INFO_PANEL = `
+<div class="info-panel">
+  <div class="ip-head">📋 <b>应用中心全量 · 面板视角（287 项）</b><span>逐项明细见《YYC3-NAS-TOS7-系统应用清单.md》§15</span></div>
+  <div class="ip-body">
+    <div class="ip-block">
+      <h4>分类分布（15.2）</h4>
+      <div class="ip-tags">
+        <span class="ip-tag">下载 <b>13</b></span>
+        <span class="ip-tag">安全 <b>5</b></span>
+        <span class="ip-tag">实用工具 <b>83+</b></span>
+        <span class="ip-tag">开发工具 <b>22</b></span>
+        <span class="ip-tag">影音娱乐 <b>41</b></span>
+        <span class="ip-tag">摄影录像 <b>2</b></span>
+        <span class="ip-tag">网络服务 <b>33</b></span>
+        <span class="ip-tag">备份同步 <b>20</b></span>
+      </div>
+      <h4 style="margin-top:14px">已装汇总（15.1 · 47 卡）</h4>
+      <table>
+        <tr><td>系统应用 17</td><td>影视 / Photos / 容器管理双件 / 文件套件 / MariaDB / 运行时 / 备份套件</td></tr>
+        <tr><td>Docker 24</td><td>apprise / caddy / ghost / gitbucket / gitea / grafana / influxdb / n8n / nodered / navidrome / plantuml / pocketbase 0.26.6-1 / codeserver / seerr / verdaccio / redis / rustfs / trilium / bazarr / nginx×2</td></tr>
+        <tr><td>第三方 4</td><td>ClamAV / IT-Tools / Plex / Portainer</td></tr>
+      </table>
+      <h4 style="margin-top:14px">⚠ 明确不建议（15.4）</h4>
+      <div class="ip-warn">GitLab（≥4GB 常驻，保留 Gitea）· 容器与 VMs 并启 · MySQL/MariaDB 并存 · 多套媒体服务并存（只留一套+核显硬解）· 玩具容器全装 · 迅雷/花生壳类国内合作客户端（开源替代优先）</div>
+    </div>
+    <div class="ip-block">
+      <h4>📐 资源与容量建议（15.5 · F4-423 / N5095）</h4>
+      <table>
+        <tr><td>内存</td><td>4GB 常驻容器 ≤10；8GB ≤15；统一 mem_limit</td></tr>
+        <tr><td>转码</td><td>只留一套媒体服务，VAAPI 核显硬解</td></tr>
+        <tr><td>数据库</td><td>复用 MariaDB/Redis 与 PG17 主库，不起独立实例</td></tr>
+        <tr><td>网络</td><td>统一 8xxx 端口段 + Caddy/Nginx 反代 HTTPS</td></tr>
+        <tr><td>备份</td><td>3-2-1：本机 Snapshot + 第二设备（Duple）+ 异地（CloudSync）</td></tr>
+        <tr><td>安全</td><td>关闭 admin 外网访问、启用 2FA、定期容器审计</td></tr>
+      </table>
+    </div>
+  </div>
+</div>`;
+
+// ── 面板全量视图（284 项 NAS 台账同步源）──
+const PANEL_FULL = {total:335,instPage:54,cats:[{cat:"实用工具",count:173,inst:23,items:[{"n":"2fauth","i":0}, {"n":"Actual Budget","i":0}, {"n":"AdGuardHome","i":0}, {"n":"Alertmanager","i":0}, {"n":"AList File Manager","i":0}, {"n":"Alist Sync","i":0}, {"n":"Apache Tomcat","i":0}, {"n":"Apprise","i":1}, {"n":"Apprise API","i":0}, {"n":"beaverhabits","i":0}, {"n":"Beszel","i":0}, {"n":"Beszel Monitor","i":0}, {"n":"CAD Viewer","i":0}, {"n":"Calibre","i":0}, {"n":"Calibre-Web","i":0}, {"n":"ChangeDetection.io","i":0}, {"n":"Chromium 网页浏览器","i":0}, {"n":"code-server","i":1}, {"n":"ConvertX","i":0}, {"n":"CookCLI","i":0}, {"n":"CopyParty","i":0}, {"n":"Dashy","i":0}, {"n":"Databag","i":0}, {"n":"ddns-go","i":0}, {"n":"ddns-updater","i":0}, {"n":"docker","i":0}, {"n":"Docker Engine","i":1}, {"n":"docker-nginx-unprivileged","i":0}, {"n":"Dockge","i":0}, {"n":"Dockhand","i":0}, {"n":"DocuSeal","i":0}, {"n":"DuckDNS","i":0}, {"n":"DumbAssets","i":0}, {"n":"DumbBudget","i":0}, {"n":"DumbDo","i":0}, {"n":"DumbDrop","i":0}, {"n":"DumbPad","i":0}, {"n":"DumbTerm","i":0}, {"n":"e107_cms","i":0}, {"n":"Ekko Studio","i":0}, {"n":"ElephantDrive","i":0}, {"n":"elFinder","i":0}, {"n":"etherpad","i":0}, {"n":"File Browser","i":0}, {"n":"FileBrowser Quantum","i":0}, {"n":"FileBrowser Quantum","i":0}, {"n":"filedrop-v2","i":0}, {"n":"FileMerge PDF","i":0}, {"n":"Firefly III","i":0}, {"n":"FreshRSS","i":0}, {"n":"GitBucket","i":0}, {"n":"Glance 仪表盘","i":0}, {"n":"Glances","i":0}, {"n":"Goldsmiths Site Builder","i":0}, {"n":"Grist","i":0}, {"n":"Grocy","i":0}, {"n":"Healthchecks","i":0}, {"n":"Hermes Agent","i":0}, {"n":"hfs","i":0}, {"n":"HolyArts","i":0}, {"n":"Home Assistant","i":0}, {"n":"HomeBox","i":0}, {"n":"Homer","i":0}, {"n":"Htop (CLI)","i":0}, {"n":"InfluxDB","i":0}, {"n":"iSCSI Manager","i":1}, {"n":"IT-Tools","i":1}, {"n":"Jackett","i":0}, {"n":"Joomla!","i":0}, {"n":"Kavita","i":0}, {"n":"KK 现场影像记录","i":0}, {"n":"Linkding","i":0}, {"n":"Log Center","i":1}, {"n":"LogSentinel","i":0}, {"n":"Mainsail","i":0}, {"n":"MantisBT","i":0}, {"n":"MariaDB","i":1}, {"n":"MarkNest","i":0}, {"n":"Mealie","i":0}, {"n":"Memos","i":0}, {"n":"Memos","i":0}, {"n":"Metabase","i":0}, {"n":"MyBB","i":0}, {"n":"MySpeed","i":0}, {"n":"MyWebSQL","i":0}, {"n":"n8n Workflow Automation","i":1}, {"n":"NASpeed","i":0}, {"n":"Net2FTP","i":0}, {"n":"NetCheck","i":0}, {"n":"Nextcloud","i":0}, {"n":"NGINX Unprivileged","i":1}, {"n":"NodeJS 22.x","i":1}, {"n":"OctoPrint","i":0}, {"n":"OpenClaw","i":1}, {"n":"Opengist","i":0}, {"n":"OpenJDK17","i":1}, {"n":"OpenList","i":0}, {"n":"PairDrop","i":0}, {"n":"Paperless-ngx","i":0}, {"n":"Pdfding","i":0}, {"n":"PeaNUT","i":0}, {"n":"phpBB","i":0}, {"n":"phpMyAdmin","i":0}, {"n":"Pi Agent for TOS","i":0}, {"n":"PicoShare","i":0}, {"n":"pingvin-share","i":0}, {"n":"Portainer","i":1}, {"n":"PrivateBin","i":0}, {"n":"Psitransfer","i":0}, {"n":"Python","i":1}, {"n":"QuestDB","i":0}, {"n":"RabbitMQ","i":0}, {"n":"Radarr","i":0}, {"n":"RSSHub","i":1}, {"n":"SearXNG","i":0}, {"n":"Seerr","i":0}, {"n":"SFTPGo 文件服务器","i":0}, {"n":"Shaarli","i":0}, {"n":"Shiori","i":0}, {"n":"Shlink","i":0}, {"n":"SilverBullet","i":0}, {"n":"SiYuan","i":0}, {"n":"Snapdrop","i":0}, {"n":"Sonarr","i":0}, {"n":"SSD助手","i":0}, {"n":"Stirling PDF","i":0}, {"n":"Stirling-PDF","i":0}, {"n":"SuperTux","i":0}, {"n":"SyncThing","i":0}, {"n":"Tailscale","i":0}, {"n":"TeamSpeak3","i":0}, {"n":"TNAS PC","i":0}, {"n":"Transmission4_okm","i":0}, {"n":"Trilium","i":1}, {"n":"TriliumNext Notes","i":0}, {"n":"Trivy 扫描器","i":0}, {"n":"Uptime Kuma","i":0}, {"n":"Uptime Kuma","i":0}, {"n":"Vaultwarden","i":0}, {"n":"Vert","i":0}, {"n":"Vikunja","i":0}, {"n":"VirtualBox","i":0}, {"n":"VMs","i":1}, {"n":"VPN Server","i":0}, {"n":"Wallos","i":0}, {"n":"Web Server","i":0}, {"n":"WordPress","i":0}, {"n":"Yarr","i":0}, {"n":"ZeroTier","i":0}, {"n":"百度网盘","i":1}, {"n":"本機 AI","i":0}, {"n":"禅道","i":0}, {"n":"磁盘健康管家","i":1}, {"n":"大小写转换器","i":0}, {"n":"符号链接管理器","i":0}, {"n":"个人订阅台账","i":0}, {"n":"花生壳","i":0}, {"n":"局域网 MAC 查询","i":0}, {"n":"批量重命名","i":0}, {"n":"片段HUB","i":0}, {"n":"启思笔记","i":0}, {"n":"全局搜索","i":1}, {"n":"生活工具箱","i":0}, {"n":"网络定位","i":0}, {"n":"网络UPS","i":0}, {"n":"文本编辑器","i":1}, {"n":"文件管理","i":1}, {"n":"五子棋","i":0}, {"n":"系统信息面板","i":0}, {"n":"性能监测","i":0}, {"n":"钥匙匣","i":0}, {"n":"云手机助手 (Scrcpy)","i":1}, {"n":"在线 Office","i":0}]}, {cat:"影音娱乐",count:44,inst:5,items:[{"n":"Airsonic Advanced","i":0}, {"n":"Bazarr","i":1}, {"n":"Emby","i":0}, {"n":"Emby Server","i":0}, {"n":"EmbyStat","i":0}, {"n":"EmulatorJS","i":0}, {"n":"go2rtc 摄像头流媒体","i":0}, {"n":"Gonic","i":0}, {"n":"Gopeed","i":0}, {"n":"HoloPlay","i":0}, {"n":"ImgCompress","i":0}, {"n":"iTunes 服务器","i":0}, {"n":"Jellyseerr","i":1}, {"n":"Jellyseerr","i":0}, {"n":"Kavita","i":0}, {"n":"Kavita Reading Server","i":0}, {"n":"Komga","i":0}, {"n":"Lidarr","i":0}, {"n":"Lyric Music Server","i":0}, {"n":"MediaMTX 流媒体服务器","i":0}, {"n":"Medusa","i":0}, {"n":"MeTube","i":1}, {"n":"Mylar3","i":0}, {"n":"Navidrome","i":0}, {"n":"Navidrome Music Server","i":0}, {"n":"nzbfast","i":0}, {"n":"Ombi","i":0}, {"n":"oPodSync","i":0}, {"n":"Overseerr","i":0}, {"n":"Plex Media Server","i":1}, {"n":"Podfetch","i":0}, {"n":"Prowlarr","i":0}, {"n":"Radarr","i":0}, {"n":"rdt-client","i":0}, {"n":"Readarr","i":0}, {"n":"RomM","i":0}, {"n":"SickChill","i":0}, {"n":"Sonarr","i":0}, {"n":"Tautulli","i":0}, {"n":"Threadfin","i":0}, {"n":"Unmanic","i":0}, {"n":"多媒体服务器","i":0}, {"n":"影视","i":1}, {"n":"影视客户端","i":0}]}, {cat:"网络服务",count:37,inst:4,items:[{"n":"Audiobookshelf","i":0}, {"n":"Audiobookshelf Server","i":0}, {"n":"Blinko","i":0}, {"n":"Caddy Web Server","i":1}, {"n":"Cloudflared Web","i":0}, {"n":"Docmost","i":0}, {"n":"Documentso","i":0}, {"n":"Draw.io","i":0}, {"n":"ESPHome","i":0}, {"n":"FileBrowser Quantum","i":0}, {"n":"Flame","i":0}, {"n":"Focalboard","i":0}, {"n":"Ghost","i":1}, {"n":"Glance","i":0}, {"n":"GoatCounter","i":0}, {"n":"Gotify","i":0}, {"n":"Homepage","i":0}, {"n":"Linkwarden","i":0}, {"n":"Lucky","i":0}, {"n":"Navidrome","i":0}, {"n":"Nextcloud","i":0}, {"n":"Nginx Web Server","i":1}, {"n":"NocoDB","i":0}, {"n":"ntfy","i":0}, {"n":"Rallly","i":0}, {"n":"Redis","i":1}, {"n":"Umami","i":0}, {"n":"UniFi Network Controller","i":0}, {"n":"Vikunja","i":0}, {"n":"VoceChat","i":0}, {"n":"WebDAV Server","i":0}, {"n":"Whoogle Search","i":0}, {"n":"Wiki.js","i":0}, {"n":"WireGuard","i":0}, {"n":"WireGuard Easy","i":0}, {"n":"贝锐蒲公英","i":0}, {"n":"短链接","i":0}]}, {cat:"下载",count:15,inst:0,items:[{"n":"aMule","i":0}, {"n":"Aria2","i":0}, {"n":"Autobrr","i":0}, {"n":"CouchPotato","i":0}, {"n":"Deluge","i":0}, {"n":"Jackett","i":0}, {"n":"LazyLibrarian","i":0}, {"n":"MeTube Download","i":0}, {"n":"NZBHydra 2","i":0}, {"n":"qBittorrent","i":0}, {"n":"qBittorrent","i":0}, {"n":"SABnzbd","i":0}, {"n":"Transmission","i":0}, {"n":"Transmission","i":0}, {"n":"迅雷","i":0}]}, {cat:"开发工具",count:23,inst:14,items:[{"n":"Adminer","i":1}, {"n":"Anaconda3 (JupyterLab)","i":0}, {"n":"Bastillion","i":0}, {"n":"Cloudbeaver","i":1}, {"n":"Code Server","i":0}, {"n":"code-server","i":0}, {"n":"Container Manager","i":1}, {"n":"DokuWiki","i":0}, {"n":"DSH（TOS 版）","i":0}, {"n":"GitBucket","i":1}, {"n":"Gitea","i":1}, {"n":"GitLab","i":0}, {"n":"Grafana","i":1}, {"n":"HedgeDoc","i":0}, {"n":"InfluxDB","i":1}, {"n":"Java虚拟机","i":1}, {"n":"Kanboard","i":0}, {"n":"Node-RED","i":1}, {"n":"PHP 7.4","i":1}, {"n":"PHP 8.0","i":1}, {"n":"PlantUML Server","i":1}, {"n":"PocketBase","i":1}, {"n":"Verdaccio","i":1}]}, {cat:"备份同步",count:22,inst:10,items:[{"n":"Backrest","i":0}, {"n":"Centralized Backup","i":1}, {"n":"Cloudreve","i":0}, {"n":"CloudSync","i":1}, {"n":"Duple Backup","i":1}, {"n":"Duple Backup Vault","i":1}, {"n":"Duplicati","i":0}, {"n":"FileGator","i":0}, {"n":"Kopia","i":0}, {"n":"miniserve","i":0}, {"n":"Resilio Sync","i":0}, {"n":"RustFS","i":1}, {"n":"SFTPGo","i":0}, {"n":"Sharry","i":0}, {"n":"Snapshot","i":1}, {"n":"Syncthing","i":0}, {"n":"TerraSync","i":1}, {"n":"TerraSync Client","i":1}, {"n":"TFM Backup","i":1}, {"n":"TPC Backupper","i":0}, {"n":"USB Copy","i":1}, {"n":"微力同步","i":0}]}, {cat:"安全",count:6,inst:2,items:[{"n":"AdGuard Home","i":0}, {"n":"Authentik","i":0}, {"n":"ClamAV","i":1}, {"n":"Password Pusher","i":0}, {"n":"存储管理器","i":1}, {"n":"门磁监控","i":0}]}, {cat:"摄影录像",count:2,inst:1,items:[{"n":"Photos","i":1}, {"n":"Surveillance Manager","i":0}]}, {cat:"其它",count:13,inst:0,items:[{"n":"AnythingLLM","i":0}, {"n":"ChatGPT Next Web","i":0}, {"n":"Flowise","i":0}, {"n":"label-studio","i":0}, {"n":"Langflow","i":0}, {"n":"Ollama","i":0}, {"n":"Open WebUI","i":0}, {"n":"PhotoPrism","i":0}, {"n":"Photos","i":0}, {"n":"PiGallery2","i":0}, {"n":"Piwigo","i":0}, {"n":"Qdrant","i":0}, {"n":"SnapOtter","i":0}]}],generated:"2026-11-28",source:"应用中心面板实测（全部页 335 · 已安装页 54 · 逐屏誊录衔接）"};
+let VIEW_MODE = "core";
+let FULL_CAT = "all";   // 面板全量侧栏过滤（all=全部）
+function setFullCat(k){
+  FULL_CAT = k;
+  setView('full');   // 按钮态+视图切换+renderFullView()
+  document.querySelectorAll('.sb-cat').forEach(a => a.classList.toggle('active', (a.dataset.full||'') === k));
+}
+function setView(v){
+  VIEW_MODE = v;
+  const idle = "padding:7px 16px;border-radius:18px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit";
+  document.getElementById("vCore").style.cssText = v==="core"
+    ? "padding:7px 16px;border-radius:18px;border:1px solid #8b5cf6;background:#8b5cf6;color:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit" : idle;
+  document.getElementById("vFull").style.cssText = v==="full"
+    ? "padding:7px 16px;border-radius:18px;border:1px solid #06b6d4;background:#06b6d4;color:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit" : idle;
+  document.getElementById("fullView").style.display = v==="full" ? "block" : "none";
+  document.getElementById("filterBar").style.display = v==="full" ? "none" : "flex";
+  document.getElementById("content").style.display = v==="full" ? "none" : "block";
+  if (v==="full") renderFullView();
+}
+/* ── 全量视图补全（2026-11-26 用户裁决：完全卡片组件 · 禁止简写）──
+   8 分类色板 + APPS 精视图档案桥接（name/en 归一匹配复用完整字段）；
+   未匹配项给分类基线组件（icon/描述来源标注如实，不编造端口/建议）。 */
+const FULL_CAT_META = {
+  "下载":       {color:"#f97316", icon:"⬇️", en:"Downloads"},
+"安全":       {color:"#ef4444", icon:"🛡️", en:"Security"},
+  "实用工具":   {color:"#f59e0b", icon:"🧰", en:"Utilities"},
+  "开发工具":   {color:"#8b5cf6", icon:"🛠️", en:"Developer Tools"},
+  "影音娱乐":   {color:"#06b6d4", icon:"🎬", en:"Media & Entertainment"},
+  "摄影录像":   {color:"#ec4899", icon:"📷", en:"Photos & Video"},
+  "网络服务":   {color:"#10b981", icon:"🌐", en:"Network Services"},
+  "备份同步":   {color:"#3b82f6", icon:"💾", en:"Backup & Sync"},
+  "其它": {color:"#64748b", icon:"📦", en:"Others"}
+};
+const _KW_ICON = [["docker","🐳"],["jellyfin","🎬"],["plex","🎞️"],["emby","🎬"],["navidrome","🎵"],["music","🎵"],["photo","📷"],["backup","💾"],["sync","🔄"],["vpn","🔐"],["wireguard","🔐"],["git","🦊"],["wiki","📚"],["note","📝"],["pdf","📄"],["rss","📡"],["ddns","🌍"],["dns","🌍"],["mysql","🗄️"],["maria","🗄️"],["redis","🧬"],["monitor","📈"],["uptime","📈"],["ai","🤖"],["llm","🤖"],["ocr","🔍"],["download","⬇️"],["torrent","⬇️"],["office","📑"],["firewall","🧱"],["cli","⌨️"],["browser","🖥️"]];
+const _norm = s => (s||"").toLowerCase().replace(/\s+/g," ").replace(/（[^）]*）/g,"").trim();
+const _APPS_IDX = (() => { const m = new Map();
+  APPS.forEach(a => { m.set(_norm(a.name), a); if (a.en) m.set(_norm(a.en), a); }); return m; })();
+function enrichFull(i, cat){
+  if (i._e) return i._e;
+  const hit = _APPS_IDX.get(_norm(i.n));
+  if (hit) { i._e = Object.assign({}, hit, {_src:"三来源精视图档案"}); return i._e; }
+  const meta = FULL_CAT_META[cat] || {color:"#64748b", icon:"📦", en:"App"};
+  let icon = meta.icon;
+  const low = i.n.toLowerCase();
+  for (const [k,v] of _KW_ICON) if (low.includes(k)) { icon = v; break; }
+  const en = /[a-zA-Z]/.test(i.n) ? i.n : meta.en;
+  i._e = {name:i.n, icon, en, sys:0, dock:0, st:i.i, sg:0, port:"",
+    desc:"TOS 应用中心面板全量收录 · "+cat+" 类（§15.2 状态机解析源；未入三来源精视图，安装态以面板实测为准）",
+    combo:"—", _src:"面板全量 §15.2"};
+  return i._e;
+}
+function renderFullView(){
+  const q = (document.getElementById("sbSearch").value||"").toLowerCase();
+  let inst = 0;
+  PANEL_FULL.cats.forEach(c => c.items.forEach(i => { if (i.i) inst++; }));
+  const instPage = PANEL_FULL.instPage || inst;
+  let html = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:22px">'
+    + '<div class="stat-card"><span class="stat-num">'+PANEL_FULL.total+'</span><span class="stat-label">面板全量</span></div>'
+    + '<div class="stat-card"><span class="stat-num">'+instPage+'</span><span class="stat-label">已安装 ✅(面板页)</span></div>'
+    + '<div class="stat-card"><span class="stat-num">'+(PANEL_FULL.total-instPage)+'</span><span class="stat-label">未安装</span></div>'
+    + '<div class="stat-card"><span class="stat-num">'+PANEL_FULL.cats.length+'</span><span class="stat-label">面板分类</span></div>'
+    + '</div>';
+  PANEL_FULL.cats.forEach(c => {
+    if (FULL_CAT !== 'all' && c.cat !== FULL_CAT) return;   // 侧栏分类过滤（不省略项）
+    const meta = FULL_CAT_META[c.cat] || {color:"#64748b", icon:"📦", en:""};
+    c.items.forEach(i => enrichFull(i, c.cat));
+    const items = c.items.filter(i => !q || (i.n+" "+c.cat+" "+(i._e.en||"")+" "+(i._e.desc||"")).toLowerCase().includes(q));
+    if (!items.length) return;
+    html += '<div style="margin-bottom:20px"><div class="cat-header"><span class="cat-icon">'+meta.icon+'</span>'
+      + '<span class="cat-name">'+esc(c.cat)+' <span style="font-size:11px;color:var(--text3)">'+esc(meta.en)+'</span></span>'
+      + '<span class="cat-count">'+c.count+' 项 · 已装 '+c.inst+'</span><div class="cat-line"></div></div>'
+      + '<div class="card-grid">';
+    items.forEach((i, idx) => {
+      const a = i._e;
+      const key = esc((i.n+" "+c.cat+" "+(a.en||"")).toLowerCase());
+      html += '<div class="guide-card" style="animation-delay:'+Math.min(idx*30,400)+'ms" data-name="'+key+'">'
+        + '<div class="gc-bar" style="background:'+meta.color+'"></div>'
+        + '<div class="gc-head"><div class="gc-icon" style="background:'+meta.color+'22">'+a.icon+'</div><div class="gc-info">'
+        + '<div class="gc-title">'+esc(i.n)+'</div><div class="gc-en">'+esc(a.en)+'</div>'
+        + '<div class="gc-meta">'+statTags(a)+'</div></div></div>'
+        + '<div class="gc-desc">'+esc(a.desc)+'</div>'
+        + '<div class="gc-combo"><b>组合推荐：</b>'+esc(a.combo)+'</div>'
+        + '<div class="gc-links"><span class="gc-tag" style="font-size:10px;opacity:.75">来源 · '+esc(a._src)+'</span>'
+        + ((a.ledger||a.docs||a.git) ? (a.ledger?'<a class="gc-link ledger" href="'+esc(a.ledger)+'">📄 项目档案</a>':'')
+          +(a.docs?'<a class="gc-link docs" href="'+esc(a.docs)+'">📋 应用文档</a>':'')
+          +(a.git?'<a class="gc-link git" href="'+esc(a.git)+'" target="_blank" rel="noopener">⭐ GitHub</a>':'')
+          : '<span class="gc-link none">面板收录 · 详情见台账 §15</span>') + '</div></div>';
+    });
+    html += '</div></div>';
+  });
+  document.getElementById("fullView").innerHTML = html || '<div style="color:var(--text3)">无匹配项</div>';
+}
+
+let curCat='all';
+function filterCat(k){
+  curCat=k;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.toggle('active',b.dataset.cat===k));
+  document.querySelectorAll('.sb-cat').forEach(a=>a.classList.toggle('active',a.dataset.cat===k));
+  applyFilter();
+}
+function applyFilter(){
+  const q=(document.getElementById('sbSearch').value||document.getElementById('tbSearch').value||'').trim().toLowerCase();
+  document.querySelectorAll('.cat-section').forEach(sec=>{
+    const catOk=curCat==='all'||sec.dataset.cat===curCat;
+    let vis=0;
+    sec.querySelectorAll('.guide-card').forEach(card=>{
+      const ok=catOk&&(!q||card.dataset.name.includes(q));
+      card.classList.toggle('hidden',!ok);if(ok)vis++;
+    });
+    sec.classList.toggle('hidden',vis===0);
+  });
+}
+function doSearch(){document.getElementById('tbSearch').value='';applyFilter()}
+function crossSearch(){document.getElementById('sbSearch').value='';applyFilter()}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open')}
+function toggleTheme(){document.body.classList.toggle('light');try{localStorage.setItem('nasinv-theme',document.body.classList.contains('light')?'light':'dark')}catch(e){}}
+setInterval(()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');document.getElementById('clock').textContent=p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())},1000);
+try{if(localStorage.getItem('nasinv-theme')==='light')document.body.classList.add('light')}catch(e){}
+render();
+</script>
+</body>
+</html>
