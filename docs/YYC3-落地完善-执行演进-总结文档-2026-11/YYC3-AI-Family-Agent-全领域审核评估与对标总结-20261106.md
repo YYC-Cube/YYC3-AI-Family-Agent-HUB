@@ -6,7 +6,7 @@ version: v1.0.0
 created: 2026-11-06
 updated: 2026-11-06
 status: stable
-tags: [全领域审核],[真机测试],[全网对标],[评测建议],[总结指导]
+tags: [全领域审核, 真机测试, 全网对标, 评测建议, 总结指导]
 category: audit-benchmark
 language: zh-CN
 ---
