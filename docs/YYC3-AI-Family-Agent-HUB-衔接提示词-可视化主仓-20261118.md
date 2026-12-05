@@ -1,11 +1,11 @@
 ---
 file: YYC3-AI-Family-Agent-HUB-衔接提示词-可视化主仓-20261118.md
 title: YYC³ 可视化主仓 · 衔接提示词（HUB 主项目视角）
-description: 以 HUB 为 Agent 研发/孕育/孵化/训练/学习/成长之家的主项目衔接包——会话压缩、未落地项、行业大数据、即插即用九形态、Agent 万有基座提示词（人从众瞾众从人 × 8Agent × 五维）
+description: 以 HUB 为 Agent 研发/孕育/孵化/训练/学习/成长之家的主项目衔接包（v1.1.0 终审）——会话压缩、U1-U14 未落地项、行业大数据、九形态+八范式全景、四专项目录、Agent 万有基座提示词（人从众瞾众从人 × 8Agent × 五维）
 author: YYC³ Team <admin@0379.email>
-version: v1.0.0
+version: v1.1.2
 created: 2026-11-18
-updated: 2026-11-18
+updated: 2026-11-21
 status: active
 tags: [衔接提示词, 可视化主仓, Agent万有基座, 五维, DSH Desktop, deepseek-v4-pro]
 category: handoff-prompt
@@ -79,6 +79,16 @@ language: zh-CN
 | U8 | 变现规划方案 D 拍板 | 待用户拍板 | 用户 |
 | U9 | `~/models/OPS` 台账 §3 端口表更新（本次实测漂移） | 台账会话 | 平台侧 |
 
+### 1.3b 终审新增未落地项（2026-11-21）
+
+| # | 未落地项 | 实测证据 | 归属 / 优先级 |
+|---|---|---|---|
+| **U10** | **MCP 协议版本不兼容** — 本机 ZCode 报 `Server's protocol version is not supported: 2026-07-28`；`yyc3-family` server 已实装（全局 bin + 三闸 env 齐）但**通道不可用** | 会话 MCP 连接错误 + `~/.zcode/cli/config.json` 配置实测在位 | **TS 仓 / P0**：降 `protocolVersion` 至客户端支持版本，发 2.57.0 |
+| U11 | **Subagent 统一契约缺失** — ZCode 8 agent 类型 / Python 1+8 家臣 / TS gen-member-skills 三处各自定义家人，无统一「输入-工具-返回-预算」契约 | 三仓实现并存 | HUB Subagent 专项 / P1：先出 `CONTRACT.md` |
+| U12 | **Hook 规范未沉淀** — Mimosa 的拦截规则（拒 `git add -A` 漂移、拒 Bash 写源码、SSRF 防线）是现成最佳实践，但只存在于记忆/拦截日志 | 多轮 commit 拦截记录 | Plugin 专项 / P1：写 `HOOK-POLICY.md` |
+| U13 | **四件套在 HUB 内无入口** — 四支专项已文档化，但业务空间 UI 里看不到（用户只能读 docs） | 本次新建 4 目录 | HUB / P2：业务空间增"延展"一级入口（纯前端） |
+| U14 | **八域包仅 3/8 已装** — 电商/营销/知识/短剧/医疗五域包未装到 `~/.zcode/skills/` | `ls ~/.zcode/skills | grep yyc3` 实测 16 件中域包仅 3 | 曌·中枢 / P2：一次装齐 |
+
 ---
 
 ## 二、行业大数据（Agent 设计与落地 · 2026-11 检索）
@@ -149,6 +159,36 @@ language: zh-CN
 | 9 | **容器/sandbox** | `docker run` | Docker 使用率 **71.1%**（+17pp） | ✅ Python 仓 deploy | 自托管/隔离执行 |
 
 **摩擦规律（决定顺序）**：第一条调用发生的时间 = 采用率。`npx` 有 `preferOnline` 70 秒坑（社区实测），**全局 bin + 桌面宿主**是低摩擦最优解——这正是把 HUB 立为可视化主仓的生态理由。
+
+### 3.2 八范式全景（v1.1.0 终审增补 · 四件套 + 四延展）
+
+> 完整矩阵/判定树/成本纪律见 **[四件套与四延展总览](./YYC3-Family-AI-Agents-Extensions-四件套与四延展-总览-20261121.md)**。
+
+| 范式 | 类别 | 解决什么 | 判定信号 | YYC³ 现状 |
+|---|---|---|---|---|
+| **Skills** | 四件套 | 教"怎么做/何时用" | 同一 prompt 写第二遍 | ✅ 129+3 / 8 域包 / 16 件已装 |
+| **MCP** | 四件套 | 连外部系统 | 缺 DB/浏览器/API | 🟡 实装但 **U10 协议版本不兼容** |
+| **Plugin** | 四件套 | 一套配置跨仓分发 | 第二个仓要同样配置 | 🟡 打包器 ✅，未入册(U5) |
+| **Subagent** | 四件套 | 隔离上下文执行 | 读 5+ 文件/侧任务淹主线 | 🟡 8 家人已注册，**无统一契约(U11)** |
+| **RAG** | 四延展 | 注入私有事实 | 事实问答/要引用出处 | 🟡 embed n2:8002 ✅，**rerank 缺位(U2)** |
+| **Function Calling** | 四延展 | 单原子函数 | 无状态/低延迟/单步 | ✅ 模型原生 |
+| **Hook** | 四延展 | 确定性护栏 | 必须"一定发生/一定拦" | 🟡 Mimosa 在用，**未成规范(U12)** |
+| **Agent Team** | 四延展 | 子任务间协商 | 子任务需互相商量 | ⬜ **P2 观察**（成本 2×、收益 +2pp） |
+
+**一句话记忆**：Skill 给知识，RAG 给事实；MCP 给跨系统能力，FC 给原子函数；Subagent 给隔离，Team 给协商；Hook 给强制，Plugin 给分发。
+
+**判定顺序**（反直觉但正确）：先问 Q1 是否"必须强制"→ Hook；再问 Q2 是否"缺外部"→ MCP；
+再问 Q3 是否"原子函数"→ FC；Q4 事实检索 → RAG；Q5 读 5+ 文件 → Subagent；
+最后才是 Q7"教知识"→ Skills。**最常见错误：该用 Hook 却写了 Skill（建议性 vs 强制性）。**
+
+**四专项文档（HUB 内，v1.1.0 新建）**：
+
+| 专项 | 目录 | 含 |
+|---|---|---|
+| Skills | `docs/YYC3-Family-AI-Agents-Skills/` | README(规范/行业数据/验收五步) + P40(Skill 作者) |
+| MCP | `docs/YYC3-Family-AI-Agents-MCP/` | README(双传输/安全七项/U10) + P50(MCP 设计) |
+| Plugin | `docs/YYC3-Family-AI-Agents-Plugin/` | README(解剖/供应链) + P60(打包) |
+| Subagent | `docs/YYC3-Family-AI-Agents-Subagent/` | README(**8 家人=8 个 Subagent 原型**/契约草案) + P70(定义) |
 
 ---
 
@@ -271,6 +311,53 @@ language: zh-CN
   = 速度与低成本位。同一 P00 Preset 可跑两处，差异只在成本与延迟
 ```
 
+### P40-P70 · 四专项 Preset（v1.1.0 增补）
+
+| Preset | 用途 | 文件 |
+|---|---|---|
+| **P40** Skill 作者 | 把反复用的提示词沉淀为开放标准 SKILL.md | `docs/YYC3-Family-AI-Agents-Skills/PROMPT.md` |
+| **P50** MCP 设计 | 设计/审查 MCP server(含**协议版本协商失败**处置) | `docs/YYC3-Family-AI-Agents-MCP/PROMPT.md` |
+| **P60** 插件打包 | skills+hooks+agents+mcp 打包分发+安全自查 | `docs/YYC3-Family-AI-Agents-Plugin/PROMPT.md` |
+| **P70** Subagent 定义 | 判定该不该隔离 + 定义契约 + 返回契约 | `docs/YYC3-Family-AI-Agents-Subagent/PROMPT.md` |
+
+### P80 · 标杆域闭环 Preset（v1.1.1 增补）
+
+| Preset | 用途 | 文件 |
+|---|---|---|
+| **P80** 标杆域闭环 | 一域按五维(规范/能力/边界/延伸/拓展)做完整 + 四阶段生产试炼(P-0~P-3) | `docs/YYC3-标杆域闭环模版-智能外呼-20261121.md` §三 |
+
+### 提示词体系总表（九件 · 一页速查）
+
+| 编号 | 名称 | 何时用 | 产出 |
+|---|---|---|---|
+| **P00** | 总控 | **每条会话首条必贴** | 身份/飞轮/8 员/五维/纪律/输出格式 |
+| P10 | 孵化 | 新增域包/角色 | 五件套 + 八条验收 |
+| P20 | 评测 | 训练/学习/成长 | 基线→挂题→归因→最小改→复测 |
+| P30 | DSH 使用 | 换工具/调成本 | 通道/模型/密钥/上下文纪律 |
+| P40 | Skill 作者 | 同一 prompt 写第二遍 | SKILL.md + 触发句 + 验收五步 |
+| P50 | MCP 设计 | 接外部系统/修连不上 | 传输选型+安全七项+版本协商处置 |
+| P60 | 插件打包 | 第二个仓要同样配置 | 插件目录+清单+安全自查 |
+| P70 | Subagent 定义 | 读 5+ 文件/侧任务淹主线 | 契约(人格引用/工具白名单/返回/预算) |
+| **P80** | 标杆域闭环 | 一域要投产 | 五维交付 + 四阶段试炼方案 |
+
+> **组合用法**:P00 打底 → 按需 P10/P20(域与评测) → 四件套按需 P40-P70 → 投产用 P80。
+> **不要一次全贴**:按"七触发点"增量引入(见《四件套与四延展总览》§四)。
+
+### DSH Desktop 专项落地清单（用户令:项目换 DSH）
+
+| # | 步骤 | 具体动作 | 验收 |
+|---|---|---|---|
+| 1 | **装与配** | DSH Desktop 安装;Provider 填 `https://api.deepseek.com`,模型 `deepseek-v4-pro` | 一次最小对话成功 |
+| 2 | **密钥** | key 只存 DSH 内配置 + `~/.yyc3-keybackup/deepseek-pro.env`(600) | 仓库 grep 零真值 |
+| 3 | **贴 P00** | 每条会话首条贴总控 Preset(本文件 §四) | 首条回复体现五维自检 |
+| 4 | **贴任务 Preset** | 按任务选 P10/P20/P40-P80 之一 | 产出物符合该 Preset 交付清单 |
+| 5 | **与本地并存** | DSH=云端强推理(长决策卡);HUB+本地 122B/super-vl=速度与低成本 | 同一 P00 两处跑,对比成本/延迟 |
+| 6 | **成本观察** | 首周记录 token 消耗与任务类型 | 形成"哪类任务该走 DSH"的结论 |
+| 7 | **回链留档** | 每次 DSH 会话的关键产出,回链到 HUB docs(避免散落) | docs 内有对应记录 |
+
+> **纪律**:DSH 里发生的关键决策(尤其域包/规范类),**必须落回 HUB docs**
+> ——否则"可视化主仓"的单一事实源就破了。
+
 ---
 
 ## 五、HUB 作为"四生之家"的落地路线
@@ -290,6 +377,7 @@ language: zh-CN
 
 | # | 建议 | 理由 | 决策建议 |
 |---|---|---|---|
+| **0** | **修 U10:MCP 协议版本** | 四件套里唯一"实装但连不上"——`2026-07-28` 不被当前宿主支持,MCP 通道全废 | **建议最优先**(TS 会话:降 protocolVersion + 发 2.57.0,半小时) |
 | 1 | **HUB Phase 2（会话持久化 + user_id）** | 四生之家的"学习"与"成长"都依赖记忆；同时补齐推理档判据 3/4 数据 | **建议立即做**（1 个会话内可完） |
 | 2 | **把 P00 Preset 落为 HUB 内置"系统人格"** | 让 HUB 对话默认就带五维基座，而不是用户手贴 | 建议与 Phase 2 同批 |
 | 3 | **新建「孕育向导」页（P10 驱动）** | 这是"Agent 研发之家"的核心体验——普通人也能孵化域包 | 建议 Phase 3 |
@@ -310,8 +398,22 @@ language: zh-CN
 | 决策档案 B1-B14 | `YANYUCLOUDCUBE/…/docs/YYC3-落地完善-执行演进-总结文档-2026-11/` |
 | 封装教科书（三线/九形态） | 同上目录（域包与登记技能即插即用封装指南-教科书版.md） |
 | 许可证族 | 各仓根 `LICENSE` + `TRADEMARK.md` + `LICENSE-FAQ.md` |
+| **四件套与四延展总览** | `docs/YYC3-Family-AI-Agents-Extensions-四件套与四延展-总览-20261121.md` |
+| Skills / MCP / Plugin / Subagent 专项 | `docs/YYC3-Family-AI-Agents-{Skills,MCP,Plugin,Subagent}/`(各 README + PROMPT) |
 
 ---
 
 **© 2025-2026 言语(河南)智能科技有限公司 · YYC³ AI-Family · YFPL-1.0**
 **人从众瞾众从人 · 亦师亦友亦伯乐 · 一言一语一协同**
+
+
+---
+
+## 八、修订记录
+
+| 版本 | 日期 | 变更 |
+|---|---|---|
+| v1.0.0 | 2026-11-18 | 首版:视角切换(HUB 为主项目)+ 六仓矩阵 + 会话压缩 + U1-U9 + 行业大数据 + 九形态 + P00/P10/P20/P30 万有基座 + 四生之家路线 |
+| v1.1.2 | 2026-11-21(夜) | **P80 与体系总表**:①新增 P80 标杆域闭环 Preset(五维+四阶段试炼);②新增"提示词体系总表"(九件一页速查+组合用法);③新增 DSH Desktop 专项落地清单(7 步);④关联《两仓回到 HUB 四条路径》与《标杆域闭环模版》 |
+| v1.1.1 | 2026-11-21(晚) | **补漏**:①第九域包"智能外呼"入册(`intelligent-calling`/29md/9id/commit 21e3e54),八域口径统一改为**九域**;②新增 U15(计数未扩散)/U16(HANDOFF 第六件未推广);③发现域包形态进化——HANDOFF 运行时衔接协议 |
+| **v1.1.0** | **2026-11-21** | **终审增补**:①新增 §3.2 八范式全景(四件套 Skills/Plugin/MCP/Subagent + 四延展 RAG/FC/Hook/Agent Team),含一句话记忆与反向判定顺序;②新建四个专项目录(HUB docs 下,各含 README 规范 + PROMPT Preset P40-P70);③新增 U10-U14(最高优先 **U10 MCP 协议版本不兼容**,实测证据在档);④新增《四件套与四延展-总览-20261121》总索引(判定树/七触发点/上下文成本纪律/安全底线/全资产映射) |

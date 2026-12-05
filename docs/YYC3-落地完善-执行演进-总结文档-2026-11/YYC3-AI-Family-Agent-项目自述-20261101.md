@@ -6,7 +6,7 @@ version: v1.0.0
 created: 2026-11-01
 updated: 2026-11-01
 status: stable
-tags: [项目自述],[资产地图],[DomainPack],[家族体系]
+tags: [项目自述, 资产地图, DomainPack, 家族体系]
 category: project-guide
 language: zh-CN
 ---

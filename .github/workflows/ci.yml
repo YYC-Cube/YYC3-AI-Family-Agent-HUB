@@ -82,6 +82,19 @@ jobs:
             || { echo "❌ public/CNAME 与 APP_BRAND.domain 不一致（$domain）"; exit 1; }
           echo "✅ 品牌命名与域名校验通过（$domain）"
 
+      # 域文档门禁：断链 / 品牌 / 状态 / file 字段 / 根级与 docs 双副本
+      - name: Content marketing docs consistency
+        run: pnpm check:cm-docs
+
+      - name: Knowledge hub docs consistency
+        run: pnpm check:kh-docs
+
+      - name: Video drama docs consistency
+        run: pnpm check:vd-docs
+
+      - name: Video drama adapter consistency
+        run: pnpm check:vd-adapters
+
       - name: Type check
         run: pnpm type-check
 

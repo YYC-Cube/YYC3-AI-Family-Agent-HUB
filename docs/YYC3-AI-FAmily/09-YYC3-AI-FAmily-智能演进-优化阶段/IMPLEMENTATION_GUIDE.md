@@ -855,11 +855,11 @@ console.log('生成的代码:', codeResult.code);
 ## 📚 相关文档
 
 - [README](./README.md) - 项目概述
-- [智谱GLM文档](./docs/ZHIPU-GLM.md) - 智谱GLM集成详细说明
-- [Ollama文档](./docs/OLLAMA.md) - Ollama使用指南
-- [MCP文档](./docs/MCP.md) - MCP协议文档
-- [工作流文档](./docs/WORKFLOW.md) - 工作流引擎文档
-- [IDE文档](./docs/IDE.md) - IDE使用指南
+- `智谱GLM文档`（⚠ 未完成：目标 `./docs/ZHIPU-GLM.md` 尚未编写） - 智谱GLM集成详细说明
+- `Ollama文档`（⚠ 未完成：目标 `./docs/OLLAMA.md` 尚未编写） - Ollama使用指南
+- `MCP文档`（⚠ 未完成：目标 `./docs/MCP.md` 尚未编写） - MCP协议文档
+- `工作流文档`（⚠ 未完成：目标 `./docs/WORKFLOW.md` 尚未编写） - 工作流引擎文档
+- `IDE文档`（⚠ 未完成：目标 `./docs/IDE.md` 尚未编写） - IDE使用指南
 
 ---
 
