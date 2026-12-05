@@ -56,7 +56,7 @@ scope: document-architecture
 | 11 | [YYC3-AI-FAmily - 全屏沉浸式交互中心 - 完整设计规范](./YYC3-AI-FAmily-Agent-沉浸交互-家人中心.md) | 画布尺寸：1980 x 1020 px | v1.0.0 | stable |
 | 12 | [Light theme](./YYC3-AI-FAmily-Agent-设计系统-完整方案.md) | 🎨 YYC3 设计系统开发提示词完整方案 | v1.0.0 | stable |
 | 13 | [YYC3-AI-FAmily-Agent-设计规划-部署指导](./YYC3-AI-FAmily-Agent-设计规划-部署指导.md) | 8 个 Agent 全部创建成功。现在写入所有系统提示词。 | v1.0.0 | stable |
-| 14 | [YYC3（YanYuCloudCube）AI Family](./YYC3-AI-FAmily-Agent-赛博朋克风格设计.md) | YYC3-AI-Family 赛博朋克风格设计规范 | v1.0.0 | stable |
+| 14 | `YYC3（YanYuCloudCube）AI Family`（⚠ 未完成：目标 `./YYC3-AI-FAmily-Agent-赛博朋克风格设计.md` 尚未编写） | YYC3-AI-Family 赛博朋克风格设计规范 | v1.0.0 | stable |
 | 15 | [YYC3-AI-Family-Agent-交互气泡-设计文档](./YYC3-AI-Family-Agent-交互气泡-设计文档.md) | 多 Agent 对话气泡设计规范 · 对标审核与闭环补全 | v1.1.0 | stable |
 | 16 | [YYC3-AI-Family-Agent-交互气泡-落地代码实现规格](./YYC3-AI-Family-Agent-交互气泡-落地代码实现规格.md) | 基于 @yyc3/ai-family 的类型、状态机、组件 API 与迁移实现规格 | v1.0.0 | stable |
 

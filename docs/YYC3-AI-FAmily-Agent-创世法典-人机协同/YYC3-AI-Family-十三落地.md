@@ -1,3 +1,16 @@
+---
+file: YYC3-AI-Family-十三落地.md
+title: YYC³（YanYuCloudCube）
+description: （自动补齐·待人工校对）██╗   ██╗██╗   ██╗ ██████╗██████╗     ███████╗  █████╗  ███╗   ███╗ ██╗  ██╗    ██╗   ██╗
+author: YYC3 Team <admin@0379.email>
+version: v0.1.0
+created: 2026-11-16
+updated: 2026-11-16
+status: draft
+tags: [fm-auto, frontmatter-补齐]
+category: domain-library
+language: zh-CN
+---
 # YYC³（YanYuCloudCube）
 
 > ***YanYuCloudCube***
