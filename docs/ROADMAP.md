@@ -95,16 +95,17 @@ scope: governance
 | 方案 | salt 改品牌值 + 存量密文迁移（旧 salt 解密 → 新 salt 重加密的一次性 migration），或接受用户重新保存配置 |
 | 工作量 | 0.5 天 |
 
-### P1-4 · 治理总仓（YYC3-AI-Family-Agent）权威源统一
+### P1-4 · 治理总仓（YYC3-AI-Family-Agent-Standards）权威源统一
 
-> 2026-11-20 基于 session_2c75f186 / session_516cca80 两会话衔接分析立项。
+> 2026-11-20 基于 session_2c75f186 / session_516cca80 两会话衔接分析立项；**2026-12-16 按用户裁定更新口径（v1.0.2）**。
 
 | 项 | 内容 |
 | ---- | ---- |
 | 定位 | 该仓是 AI Family 体系的**上级治理总仓**（OPS 运维总纲 · 三轨许可证族 · 全端台账 · 企业管理蓝图），与本应用仓是上位/姊妹关系，非文档子集 |
-| 现状 | **本机四副本三 HEAD**：① 主库 `docs/YYC3-AI-Family-Agent`（e8a93c8 最新"文档归仓"，无 remote，196MB 实体被误入索引后已移除）② `personal/YYC3-AI-FAmily-Agent`（2b6930a，remote→`YYC-Cube/YYC3-AI-Family-Agents`）③ `YANYUCLOUDCUBE/YYC3-AI-Family-Agent`（e8a93c8，无 remote）④ `personal/YYC3-Family-AI-Agents`（41501e1，remote→`YYC-Cube/YYC3-Family-AI-Agents` 复数仓）——**GitHub 远端也双轨** |
-| 方案 | ① 裁定唯一权威工作副本（建议 `personal/YYC3-AI-FAmily-Agent`，remote 已通）并把最新提交 e8a93c8 推上远端；② GitHub 双轨裁定（`YYC3-Family-AI-Agents` 复数仓归档/重定向）；③ 主库 `docs/` 下 196MB 实体移除，替换为 `GOVERNANCE-POINTER.md` 指针文档（沿用该仓 OPS.md 自身的"权威源指针"纪律）；④ 确需版本化引用时再 `git submodule add` pin commit |
-| 工作量 | 0.5 天（①②③）/ submodule 版另加 0.5 天 |
+| 裁定（2026-12-16） | **唯一权威工作副本 = HUB 内嵌仓 `docs/YYC3-AI-Family-Agent/`；唯一远端 = NAS Gitea `http://192.168.3.45:8026/yyc3/YYC3-AI-Family-Agent-Standards`（私有）**，不入 GitHub——已入库内容含 Tailscale/局域网地址数十文件与 1 处 key 形态字符串，未清理不得公开。原方案③「196MB 实体移除 + GOVERNANCE-POINTER 指针」**废止**（11-23 D-12 起该实体已有 NAS 远端备份并成为活跃主线）；原方案①推荐的 `personal/YYC3-AI-FAmily-Agent` 经根提交核验是**独立代码仓**，属立项前提误判 |
+| 现状（2026-12-16） | 主线 HEAD `bfc9a10`（12-05，129 提交）= GitBucket 留置远端（`:8080`，已迁移留置可回滚）= Gitea 迁移副本（分支头一致）；工作区 473 条未提交（11-23~11-30 目录重排/改名）；同根副本仅 `YANYUCLOUDCUBE/YYC3-AI-Family-Agent`（11-18 分叉、无远端）与 `~/YYC-Cube/nas/YYC3-AI-Family-Agent`（停 11-01、无远端）；落袋前快照在 `HUB/.backups/20261216-standards-precommit/` |
+| 剩余动作 | ① 本机远端 `nas-standards` 由旧 GitBucket `:8080` 改指 Gitea `:8026`（Gitea 凭据待登记，GitBucket 口令不通用）；② 473 条未提交按审查清单落袋（57 个无去处删除与「文档架构-标规体系」9 组三胞胎重复需逐条裁决；18 组双副本属 HUB 门禁要求的设计内重复，建议豁免登记）；③ 4 个域文档门禁迁入 Standards 仓 Gitea Actions（runner 已在线，2026-12-13 A-041/A-042；HUB 侧已随 PR #26 移出 GitHub CI）；④ 两个同根旧克隆归档 |
+| 工作量 | 0.5 天（①③④）/ ② 视裁决量 |
 
 ### P1-2 追注 · music-api 鉴权边界（2026-11-20 审计联动）
 
@@ -112,7 +113,7 @@ Mimosa 审计（scan-…-adcb18cbdeb6）将 `DELETE /api/music/favorites|songs` 
 
 ### P3 · 运维清理（随手项）
 
-- NAS 主库 `yyc3_music_test`（7.6MB）为早期手工验证残留，确认无引用后 `drop database`
+- ~~NAS 主库 `yyc3_music_test` 确认无引用后 `drop database`~~ **撤回（2026-12-16）**：生产台账核实（yyc3-db-mcp `ledger_list`）该库为 **MusAI 测试位（P1）**，非本仓残留——不得 drop；本仓测试库为 CI 内 `postgres:17` 服务容器自举，与 NAS 无关
 - Dependabot 交叉合并曾两致 lockfile 失配：建议单个 PR 合并后即本地 `pnpm install --lockfile-only` 补提交
 - `src/app/docs/*.ts` 交付档案随大版本归档（现仅 2 处有意保留的历史标注，健康）
 
@@ -132,6 +133,7 @@ Mimosa 审计（scan-…-adcb18cbdeb6）将 `DELETE /api/music/favorites|songs` 
 
 | 版本 | 日期 | 变更内容 | 作者 |
 | ---- | ---- | -------- | ---- |
+| v1.0.2 | 2026-12-16 | P1-4 按用户裁定改口径：Gitea 私有仓为唯一远端、指针方案废止、剩余动作更新；撤回 P3 的 `yyc3_music_test` drop 误判（MusAI 测试位） | YYC3 Team |
 | v1.0.1 | 2026-11-20 | 增补 P1-4 治理总仓权威源统一 · P1-2 鉴权边界追注（Mimosa 审计联动） | YYC3 Team |
 | v1.0.0 | 2026-11-20 | 初版：全域差距分析立项（P1×3 / P2×3 / P3×1）+ 已闭环存档 | YYC3 Team |
 
