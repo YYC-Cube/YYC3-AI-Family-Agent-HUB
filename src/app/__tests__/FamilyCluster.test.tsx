@@ -225,7 +225,8 @@ describe("🛰️ FamilyCluster - 全球空间通信基站管理面板", () => {
 
     const wrapper = document.querySelector(".w-full.h-full.overflow-y-auto");
     expect(wrapper).toBeInTheDocument();
-    expect(wrapper).toHaveStyle({ background: "transparent" });
+    // jsdom 31 对 background 简写读回 "none"，长属性 backgroundColor 才是 "transparent"
+    expect((wrapper as HTMLElement).style.backgroundColor).toBe("transparent");
 
     expect(screen.getByText("cluster.title")).toBeInTheDocument();
     expect(screen.getByText("cluster.subtitle")).toBeInTheDocument();

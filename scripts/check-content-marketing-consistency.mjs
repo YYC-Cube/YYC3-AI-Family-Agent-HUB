@@ -3,9 +3,9 @@
  * @file: check-content-marketing-consistency.mjs
  * @description: 域文档一致性门禁（默认内容营销，可传域目录名）— 断链 / 品牌 / 状态 / file 字段 / 双副本
  * @author: YanYuCloudCube Team
- * @version: v1.1.0
+ * @version: v1.2.0
  * @created: 2026-11-26
- * @updated: 2026-11-26
+ * @updated: 2026-12-16
  * @status: active
  * @tags: [scripts],[docs],[content-marketing],[knowledge-hub],[ci]
  */
@@ -45,8 +45,10 @@ function read(file) {
 }
 
 if (!fs.existsSync(domain)) {
-  console.error(`❌ ${label}域不存在: ${domain}`);
-  process.exit(1);
+  // 检查对象是未入库的 Standards 治理仓（远端 NAS Gitea）；未检出时跳过而非失败，
+  // GitHub CI 已移除本步骤，本脚本仅服务本机 precommit 与 Standards 仓门禁
+  console.warn(`ℹ️ ${label}域目录不存在（治理仓未检出），跳过域文档门禁: ${domain}`);
+  process.exit(0);
 }
 
 const files = walk(domain);

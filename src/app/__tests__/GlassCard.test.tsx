@@ -81,7 +81,8 @@ describe("GlassCard", () => {
     );
 
     const card = container.firstChild as HTMLElement;
-    expect(card.style.boxShadow).toContain("rgba(255,0,0,0.5)");
+    // jsdom 31 的 CSSOM 序列化在逗号后带空格（rgba(255, 0, 0, 0.5)），比对前归一化空白
+    expect(card.style.boxShadow.replace(/\s+/g, "")).toContain("rgba(255,0,0,0.5)");
   });
 
   it("should forward ref correctly", () => {
@@ -117,6 +118,6 @@ describe("GlassCard", () => {
 
     const card = container.firstChild as HTMLElement;
     expect(card.style.padding).toBe("20px");
-    expect(card.style.boxShadow).toContain("rgba(0,255,0,0.3)");
+    expect(card.style.boxShadow.replace(/\s+/g, "")).toContain("rgba(0,255,0,0.3)");
   });
 });
