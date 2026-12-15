@@ -3,9 +3,9 @@
  * @file: check-video-drama-adapters.mjs
  * @description: 视频短剧域 SKILL/Prompt 适配层一致性门禁 — 8 角色必备文件、章节、方法与命名
  * @author: YanYuCloudCube Team
- * @version: v1.0.0
+ * @version: v1.1.0
  * @created: 2026-11-26
- * @updated: 2026-11-26
+ * @updated: 2026-12-16
  * @status: active
  * @tags: [scripts],[video-drama],[skill],[prompt],[ci]
  */
@@ -40,8 +40,9 @@ const PROMPT_SECTIONS = ["身份", "核心定位", "核心职责", "工作原则
 const failures = [];
 
 if (!fs.existsSync(domain)) {
-  console.error(`❌ 视频短剧域不存在: ${domain}`);
-  process.exit(1);
+  // 同 check-content-marketing-consistency.mjs：治理仓未检出时跳过（CI 已移除本步骤）
+  console.warn(`ℹ️ 视频短剧域目录不存在（治理仓未检出），跳过适配层门禁: ${domain}`);
+  process.exit(0);
 }
 
 for (const [dir, cn, cls, agentId] of ROLES) {

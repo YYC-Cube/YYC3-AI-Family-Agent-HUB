@@ -28,7 +28,6 @@ on:
 
 env:
   NODE_VERSION: "22"
-  PNPM_VERSION: "11"
 
 jobs:
   # ============================================================
@@ -45,9 +44,9 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup pnpm
+        # 版本钉在 package.json 的 packageManager（pnpm@11.29.0）：
+        # 浮动版本会与本地漂移（CI 11.x / 本机 10.x）并互相改写锁文件
         uses: pnpm/action-setup@v6
-        with:
-          version: ${{ env.PNPM_VERSION }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -88,18 +87,10 @@ jobs:
             || { echo "❌ public/CNAME 与 APP_BRAND.domain 不一致（$domain）"; exit 1; }
           echo "✅ 品牌命名与域名校验通过（$domain）"
 
-      # 域文档门禁：断链 / 品牌 / 状态 / file 字段 / 根级与 docs 双副本
-      - name: Content marketing docs consistency
-        run: pnpm check:cm-docs
-
-      - name: Knowledge hub docs consistency
-        run: pnpm check:kh-docs
-
-      - name: Video drama docs consistency
-        run: pnpm check:vd-docs
-
-      - name: Video drama adapter consistency
-        run: pnpm check:vd-adapters
+      # 域文档门禁（check:cm/kh/vd-docs + vd-adapters）已迁出 GitHub CI：
+      # 检查对象是未入库的 Standards 治理仓（docs/YYC3-AI-Family-Agent/，
+      # 远端在 NAS Gitea，GitHub 托管 runner 无该目录，必失败）。
+      # 改由本机 precommit 链 + Standards 仓自身门禁执行（脚本对缺失目录跳过）。
 
       - name: Type check
         run: pnpm type-check
@@ -122,9 +113,9 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup pnpm
+        # 版本钉在 package.json 的 packageManager（pnpm@11.29.0）：
+        # 浮动版本会与本地漂移（CI 11.x / 本机 10.x）并互相改写锁文件
         uses: pnpm/action-setup@v6
-        with:
-          version: ${{ env.PNPM_VERSION }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -201,9 +192,9 @@ jobs:
           lfs: true
 
       - name: Setup pnpm
+        # 版本钉在 package.json 的 packageManager（pnpm@11.29.0）：
+        # 浮动版本会与本地漂移（CI 11.x / 本机 10.x）并互相改写锁文件
         uses: pnpm/action-setup@v6
-        with:
-          version: ${{ env.PNPM_VERSION }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -269,9 +260,9 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup pnpm
+        # 版本钉在 package.json 的 packageManager（pnpm@11.29.0）：
+        # 浮动版本会与本地漂移（CI 11.x / 本机 10.x）并互相改写锁文件
         uses: pnpm/action-setup@v6
-        with:
-          version: ${{ env.PNPM_VERSION }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v7

@@ -64,7 +64,13 @@ describe("Core Business Logic - createLocalStore", () => {
     });
 
     it("should persist data to localStorage on initialization", () => {
-      expect(localStorageMock.setItem).toHaveBeenCalled();
+      // createLocalStore 为惰性持久化：首次访问（load）才写入默认值。
+      // vitest 5 在用例间清理 mock，此前依赖前一用例泄漏的调用记录才能通过。
+      testStore.getAll();
+      expect(localStorageMock.setItem).toHaveBeenCalledWith(
+        "test-store-key",
+        expect.stringContaining("Test 1")
+      );
     });
 
     it("should load existing data from localStorage if available", () => {
