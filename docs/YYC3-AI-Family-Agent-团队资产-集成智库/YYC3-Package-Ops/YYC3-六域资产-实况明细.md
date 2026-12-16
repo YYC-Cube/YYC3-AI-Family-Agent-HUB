@@ -13883,7 +13883,7 @@ scripts/diagnostics/setup-diagnostics.sh
 | packages/admin | @yyc3/admin | 1.0.1 | 否 | 成员 | 10/4（Next.js, React, TS） | 【未发布】 |
 | packages/layouts | @yyc3/layouts | 1.0.1 | 否 | 成员 | 7/3（Next.js, TS） | 【未发布】 |
 | packages/theme | @yyc3/theme | 2.2.0 | 否 | 成员 | 1/8（React, TS） | 【已发布】 |
-| packages/ai | @yyc3/ai | 1.0.1 | 否 | 成员 | 53/4（Next.js, React, TS） | 【未发布】 |
+| packages/ai | @yyc3/ai | 1.0.3 | 否 | 成员 | 53/4（Next.js, React, TS） | 【未发布】 |
 | packages/icons | @yyc3/icons | 0.2.0 | 否 | 成员 | 0/2（TS） | 【未发布】 |
 | packages/cloud | @yyc3/cloud | 1.0.1 | 否 | 成员 | 9/4（Next.js, React, TS） | 【未发布】 |
 | packages/medical | @yyc3/medical | 1.0.1 | 否 | 成员 | 15/6（Next.js, React, TS） | 【未发布】 |
@@ -13892,6 +13892,17 @@ scripts/diagnostics/setup-diagnostics.sh
 | apps/storybook | storybook | 1.0.0 | 是 | 成员 | 14/11（Next.js, React, TS, Vite） | 【未发布·私有】 |
 | apps/playground | playground | 1.0.0 | 是 | 成员 | 12/5（Next.js, React, TS, Vite） | 【未发布·私有】 |
 | apps/admin | @yyc3/app-admin | 0.0.0 | 是 | 成员 | 21/8（Next.js, React, TS） | 【未发布·私有】 |
+
+> **@yyc3/ai 版本与测试态补记（2026-12-17，W35 包治理波长）**：版本 1.0.1→1.0.3
+> （真值源 `packages/ai/package.json` 实测对齐；1.0.2/1.0.3 为 @yyc3/ui 依赖
+> 更联动的 changeset patch）。测试态：vitest istanbul 单包分母 53.03S/40.18B/
+> 46.67F/53.20L（W34 基线）→ W35 批次③波长实测 53.05S/40.2B/46.7F/53.21L
+> （166 文件/2656 用例）——multi-claude
+> 时序脆弱族锁补挂+input-mutation 非变异根修四处、enhanced-emotional-system
+> 死代码源清（detectFromTime/playEnterSound）、QuickActionsToolbar components
+> 副本与 poster-result 残点清、voiceUtils onend 接线源修（W34 单向门登记翻转）。
+> 明细见 YYC3-Component-Library PR（feat/ai-sprint-w35-20261217）。html 孪生为
+> 快照工具生成物，待 `ledger-snapshot.mjs` 重生成对齐，不手工改。
 
 **文件树 · packages/music**（@yyc3/music，已跟踪 372 个文件）
 
