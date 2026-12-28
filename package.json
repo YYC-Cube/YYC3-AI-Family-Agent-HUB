@@ -110,7 +110,7 @@
     "date-fns": "^4.4.0",
     "electron-is-dev": "^3.0.1",
     "electron-log": "^5.4.4",
-    "electron-store": "^8.1.0",
+    "electron-store": "^12.0.0",
     "electron-updater": "^6.8.11",
     "embla-carousel-react": "^8.6.0",
     "eventemitter3": "^5.0.4",
